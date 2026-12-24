@@ -29,7 +29,6 @@ using Content.Shared.Stunnable;
 using Content.Shared.Throwing;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
-using Robust.Shared.Physics.Components;
 
 namespace Content.Server._TP.Falling;
 
@@ -80,12 +79,6 @@ public sealed partial class FallSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnMapInit(Entity<PhysicsComponent> ent, ref MapInitEvent args)
-    {
-        CheckAirspace(ent.Owner);
-    }
-
-    [SubscribeLocalEvent]
     private void OnFultonRemoved(Entity<FultonedComponent> ent, ref ComponentRemove args)
     {
         CheckAirspace(ent.Owner);
@@ -125,14 +118,18 @@ public sealed partial class FallSystem : EntitySystem
             return;
 
         var origin = _transform.GetMapCoordinates(uid);
-        var landing = new MapCoordinates(lower.Position + (origin.Position - upper.Position), lower.MapId);
+        var from = _transform.GetMapCoordinates(upper);
+        var to = _transform.GetMapCoordinates(lower);
+        var rotation = _transform.GetWorldRotation(Transform(lower).ParentUid) -
+                       _transform.GetWorldRotation(Transform(upper).ParentUid);
+        var landing = new MapCoordinates(to.Position + rotation.RotateVec(origin.Position - from.Position), to.MapId);
         _transform.SetMapCoordinates(uid, landing);
 
         var duration = TimeSpan.FromSeconds(5);
         _stun.TryKnockdown(uid, duration, refresh: true);
-        _stun.TryAddStunDuration(uid, duration);
         var damage = new DamageSpecifier { DamageDict = { ["Blunt"] = 80f } };
         _damageable.TryChangeDamage(uid, damage, origin: uid);
+        _stun.TryUpdateStunDuration(uid, duration);
         _popup.PopupEntity(Loc.GetString("fell-to-seafloor"), uid, PopupType.LargeCaution);
         NotifyMonitors(uid, origin);
     }
@@ -147,7 +144,7 @@ public sealed partial class FallSystem : EntitySystem
                !HasComp<ThrownItemComponent>(uid) && !HasComp<StationAiHeldComponent>(uid);
     }
 
-    private bool TryGetLadder(EntityUid map, string side, out MapCoordinates coordinates)
+    private bool TryGetLadder(EntityUid map, string side, out EntityUid ladderUid)
     {
         var query = EntityQueryEnumerator<LadderComponent>();
         while (query.MoveNext(out var uid, out var ladder))
@@ -155,11 +152,11 @@ public sealed partial class FallSystem : EntitySystem
             if (ladder.ThisSide != side || Transform(uid).MapUid != map || TerminatingOrDeleted(uid))
                 continue;
 
-            coordinates = _transform.GetMapCoordinates(uid);
+            ladderUid = uid;
             return true;
         }
 
-        coordinates = default;
+        ladderUid = default;
         return false;
     }
 
