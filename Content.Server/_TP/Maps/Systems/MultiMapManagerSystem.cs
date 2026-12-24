@@ -4,6 +4,7 @@
 
 using System.Linq;
 using System.Numerics;
+using Content.Server._TP.Falling;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Events;
 using Content.Server.Station.Components;
@@ -19,6 +20,7 @@ public sealed partial class MultiMapManagerSystem : EntitySystem
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private MapLoaderSystem _mapLoader = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
+    [Dependency] private FallSystem _fall = default!; // Erida edit
     [Dependency] private GameTicker _ticker = default!; // Erida edit
 
     // Erida start
@@ -26,18 +28,18 @@ public sealed partial class MultiMapManagerSystem : EntitySystem
     private void OnRoundStarting(RoundStartingEvent ev)
     {
         var query = AllEntityQuery<MultiMapManagerComponent>();
-        List<MultiMapManagerComponent> managers = [];
-        while (query.MoveNext(out _, out var manager))
-            managers.Add(manager);
+        List<Entity<MultiMapManagerComponent>> managers = [];
+        while (query.MoveNext(out var uid, out var manager))
+            managers.Add((uid, manager));
 
         foreach (var manager in managers)
             LoadMaps(manager);
     }
 
-    private void LoadMaps(MultiMapManagerComponent manager)
+    private void LoadMaps(Entity<MultiMapManagerComponent> manager)
     {
         List<(Entity<MapComponent> Map, List<EntityUid> Grids, string Name, GameMapPrototype Proto)> loaded = [];
-        foreach (var (name, id) in manager.Maps)
+        foreach (var (name, id) in manager.Comp.Maps)
         {
             if (!ProtoMan.TryIndex(id, out var proto))
             {
@@ -63,6 +65,7 @@ public sealed partial class MultiMapManagerSystem : EntitySystem
             if (grids.Any(grid => HasComp<BecomesStationComponent>(grid)))
                 RaiseLocalEvent(new PostGameMapLoad(proto, map.Comp.MapId, grids, name));
 
+            _fall.LinkDestination(manager.Owner, map.Owner);
             _map.InitializeMap(map.Owner);
             _map.SetPaused(map.Owner, false);
         }
