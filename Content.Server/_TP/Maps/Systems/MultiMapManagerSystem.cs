@@ -4,6 +4,7 @@
 
 using System.Linq;
 using System.Numerics;
+using Content.Server._TP.Bells.Systems;
 using Content.Server._TP.Falling;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Events;
@@ -20,6 +21,7 @@ public sealed partial class MultiMapManagerSystem : EntitySystem
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private MapLoaderSystem _mapLoader = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
+    [Dependency] private BellSystem _bells = default!; // Erida edit
     [Dependency] private FallSystem _fall = default!; // Erida edit
     [Dependency] private GameTicker _ticker = default!; // Erida edit
 
@@ -68,6 +70,7 @@ public sealed partial class MultiMapManagerSystem : EntitySystem
             _fall.LinkDestination(manager.Owner, map.Owner);
             _map.InitializeMap(map.Owner);
             _map.SetPaused(map.Owner, false);
+            _bells.LinkStation(manager.Owner, map.Owner);
         }
     }
     // Erida end
