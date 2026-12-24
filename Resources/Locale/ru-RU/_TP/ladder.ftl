@@ -1,0 +1,9 @@
+tp-ladder-climb = Переместиться по лестнице
+ent-TP14LadderBase = лестница
+    .desc = Ведёт на другой уровень.
+ent-TP14LadderDown = лестница вниз
+    .suffix = Триест
+    .desc = Ведёт на нижний уровень.
+ent-TP14LadderUp = лестница вверх
+    .suffix = Триест
+    .desc = Ведёт на верхний уровень.
