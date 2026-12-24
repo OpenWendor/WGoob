@@ -17,6 +17,8 @@ public sealed partial class BellComponent : Component
     public EntityUid Lower;
     public EntityUid? StagingMap;
     public bool Locked;
+    public bool StormLocked;
+    public float RecallDelay;
     public FTLState? LastState;
 }
 // Erida end

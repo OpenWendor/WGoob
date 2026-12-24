@@ -119,7 +119,39 @@ public sealed partial class BellSystem : EntitySystem
     {
         if (!TryComp<BellConsoleComponent>(console, out var terminal) || !Transform(console).Anchored ||
             Transform(console).GridUid is not { } grid || FindBell(grid) is not { } bell ||
-            bell.Comp.Locked || bell.Comp.BellType != terminal.BellType || HasComp<FTLComponent>(bell.Owner) ||
+            bell.Comp.Locked || bell.Comp.StormLocked || bell.Comp.BellType != terminal.BellType)
+            return false;
+
+        return StartTravel(bell, door);
+    }
+
+    public void SetStormLock(EntityUid map, bool locked)
+    {
+        var query = EntityQueryEnumerator<BellComponent>();
+        while (query.MoveNext(out var uid, out var bell))
+        {
+            if (!TryComp(bell.Upper, out TransformComponent? upper) || upper.MapUid != map)
+                continue;
+
+            bell.StormLocked = locked;
+            bell.RecallDelay = 0f;
+            RefreshConsoles(uid);
+        }
+    }
+
+    private void Recall(Entity<BellComponent> bell)
+    {
+        var ports = EntityQueryEnumerator<BellPortComponent>();
+        while (ports.MoveNext(out var door, out var port))
+        {
+            if (port.StormShelter && IsPort(door, port, bell.Comp) && StartTravel(bell, door))
+                return;
+        }
+    }
+
+    private bool StartTravel(Entity<BellComponent> bell, EntityUid door)
+    {
+        if (HasComp<FTLComponent>(bell.Owner) ||
             !TryComp<BellPortComponent>(door, out var port) || !IsPort(door, port, bell.Comp) ||
             !TryComp<ShuttleComponent>(bell.Owner, out var shuttle) ||
             !ProtoMan.TryIndex(port.BellType, out var type))
@@ -161,17 +193,34 @@ public sealed partial class BellSystem : EntitySystem
         var bells = EntityQueryEnumerator<BellComponent>();
         while (bells.MoveNext(out var uid, out var bell))
         {
+            if (bell.StormLocked && !HasComp<FTLComponent>(uid))
+            {
+                bell.RecallDelay -= frameTime;
+                if (bell.RecallDelay <= 0f)
+                {
+                    bell.RecallDelay = 2f;
+                    if (!IsDocked(uid, bell.Lower))
+                        Recall((uid, bell));
+                }
+            }
+
             var phase = CompOrNull<FTLComponent>(uid)?.State;
             if (phase == bell.LastState)
                 continue;
 
             bell.LastState = phase;
-            var consoles = EntityQueryEnumerator<BellConsoleComponent>();
-            while (consoles.MoveNext(out var console, out _))
-            {
-                if (_ui.IsUiOpen(console, BellConsoleUiKey.Key))
-                    UpdateConsole(console);
-            }
+            RefreshConsoles(uid);
+        }
+    }
+
+    private void RefreshConsoles(EntityUid bell)
+    {
+        var consoles = EntityQueryEnumerator<BellConsoleComponent>();
+        while (consoles.MoveNext(out var console, out _))
+        {
+            if (_ui.IsUiOpen(console, BellConsoleUiKey.Key) &&
+                Transform(console).GridUid is { } grid && FindBell(grid)?.Owner == bell)
+                UpdateConsole(console);
         }
     }
 
@@ -202,7 +251,7 @@ public sealed partial class BellSystem : EntitySystem
 
         var ftl = CompOrNull<FTLComponent>(bell.Owner);
         _ui.SetUiState(console, BellConsoleUiKey.Key, new BellConsoleBoundUserInterfaceState(destinations,
-            bell.Comp.Locked, ftl?.State, location, ftl?.StateTime.Start, ftl?.StateTime.End));
+            bell.Comp.Locked || bell.Comp.StormLocked, ftl?.State, location, ftl?.StateTime.Start, ftl?.StateTime.End));
     }
     // Erida end
 }

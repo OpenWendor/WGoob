@@ -1,0 +1,10 @@
+- type: weather
+  id: TP14CloudStorm
+  sprite:
+    sprite: /Textures/Effects/atmospherics.rsi
+    state: nitryl
+  sound:
+    path: /Audio/Effects/Weather/snowstorm.ogg
+    params:
+      loop: true
+      volume: -4

@@ -5,6 +5,7 @@ using System.Linq;
 using Content.Server._TP.Bells.Components;
 using Content.Server._TP.Bells.Systems;
 using Content.Server._TP.Falling;
+using Content.Server._TP.Weather;
 using Content.Server.Shuttles.Components;
 using Content.Server.Station.Systems;
 using Content.Shared._TP.Bells.Components;
@@ -74,8 +75,20 @@ public sealed class TriesteBellTest
         {
             await server.WaitAssertion(() =>
             {
-                if (!em.HasComponent<FTLComponent>(bell))
+                var weather = em.System<TriesteWeatherSystem>();
+                if (target == shelter)
+                {
+                    Assert.That(weather.Change(upper.MapUid, TriesteForecast.FlashStorm), Is.True);
+                    Assert.That(bells.TryTravel(onboard, target), Is.False);
+                    bells.Update(0.1f);
+                    Assert.That(em.HasComponent<FTLComponent>(bell), Is.True);
+                }
+                else if (!em.HasComponent<FTLComponent>(bell))
+                {
+                    Assert.That(bells.TryTravel(onboard, target), Is.False);
+                    Assert.That(weather.Change(upper.MapUid, TriesteForecast.Rain), Is.True);
                     Assert.That(bells.TryTravel(onboard, target), Is.True);
+                }
             });
             for (var i = 0; i < 40 && em.HasComponent<FTLComponent>(bell); i++)
                 await pair.RunTicksSync(100);

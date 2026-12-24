@@ -1,0 +1,10 @@
+- type: entity
+  id: TP14MarkerLightning
+  name: lightning marker
+  parent: MarkerBase
+  suffix: Trieste
+  components:
+  - type: Sprite
+    sprite: Markers/cross.rsi
+    state: blue
+  - type: LightningMarker
