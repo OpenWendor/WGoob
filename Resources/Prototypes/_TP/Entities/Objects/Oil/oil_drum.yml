@@ -1,0 +1,30 @@
+# Erida start
+- type: entity
+  parent: BaseItem
+  id: TP14BaseOilDrum
+  suffix: Trieste, Empty
+  name: oil drum
+  description: Used to store black gold
+  components:
+  - type: Sprite
+    sprite: _TP/Structures/Storage/Drums.rsi
+    noRot: true
+    layers:
+    - state: crude
+  - type: SolutionContainerManager
+    solutions:
+      solution:
+        maxVol: 960
+  - type: ExaminableSolution
+    solution: solution
+  - type: SolutionItemStatus
+    solution: solution
+  - type: Item
+    size: Ginormous
+  - type: RefillableSolution
+    solution: solution
+  - type: DrainableSolution
+    solution: solution
+  - type: SolutionTransfer
+    canChangeTransferAmount: true
+# Erida end
