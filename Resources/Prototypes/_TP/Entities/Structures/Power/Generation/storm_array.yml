@@ -1,0 +1,168 @@
+# Erida edit
+- type: entity
+  id: TP14StormArrayGasPipes
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Anchorable
+    flags: None
+  - type: NodeContainer
+    nodes:
+      pipe:
+        !type:PipeNode
+        nodeGroupID: Pipe
+        pipeDirection: South
+        volume: 1000
+        pipeLayer: 0
+  - type: PipeRestrictOverlap
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  parent: BaseGenerator
+  id: TP14StormArray
+  name: storm array
+  description: The core of a massive array of lightning rods, siphoning searing energy from the eternal storm above. Must be kept cool.
+  suffix: Trieste, 175kW
+  placement:
+    mode: AlignTileAny
+  components:
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.StormArrayVisuals.Active:
+        arrayIdle:
+          True: { visible: false }
+          False: { visible: true }
+        arrayActive:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Sprite
+    sprite: _TP/Structures/Power/storm-array.rsi
+    layers:
+    - state: storm_array_idle
+      map: [ "arrayIdle" ]
+      visible: true
+    - state: storm_array_active
+      map: [ "arrayActive" ]
+      visible: false
+    drawdepth: Mobs
+    offset: 0, 1
+    snapCardinals: false
+  - type: Physics
+    bodyType: Static
+  - type: IntrinsicRadioTransmitter
+    channels:
+    - Engineering
+  - type: ActiveRadio
+    channels:
+    - Engineering
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-1.25, -1, 1.25, 0.75"
+        density: 50
+        mask:
+        - LargeMobMask
+        layer:
+        - WallLayer
+  - type: PowerSupplier
+    enabled: false
+    supplyRate: 175000
+    supplyRampRate: 1750
+    supplyRampTolerance: 1750
+  - type: GuideHelp
+    guides:
+    - Pipes
+    - Power
+  - type: Damageable
+    damageModifierSet: StructuralMetallicStrong
+    damageContainer: StructuralInorganic
+  - type: Temperature
+    currentTemperature: 243.15
+    specificHeat: 42
+  - type: Electrified
+    enabled: false
+    onHandInteract: true
+    onInteractUsing: true
+    onBump: true
+    requirePower: false
+    highVoltageNode: output
+  - type: AmbientSound
+    enabled: false
+    volume: 5
+    range: 10
+    sound:
+      path: /Audio/Ambience/Objects/buzzing.ogg
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 200
+    intensitySlope: 30
+    maxIntensity: 120
+  - type: Anchorable
+    flags: None
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 100
+        behaviors:
+          - !type:SpawnEntitiesBehavior
+            spawn:
+              EffectSparks:
+                min: 1
+                max: 5
+      - trigger:
+          !type:DamageTrigger
+          damage: 400
+        behaviors:
+          - !type:SpawnEntitiesBehavior
+            spawn:
+              EffectSparks:
+                min: 1
+                max: 5
+      - trigger:
+          !type:DamageTrigger
+          damage: 200
+        behaviors:
+          - !type:SpawnEntitiesBehavior
+            spawn:
+              EffectSparks:
+                min: 1
+                max: 5
+      - trigger:
+          !type:DamageTrigger
+          damage: 500
+        behaviors:
+          - !type:ExplodeBehavior
+          - !type:PlaySoundBehavior
+            sound:
+              collection: MetalBreak
+          - !type:DoActsBehavior
+            acts: [ "Destruction" ]
+      - trigger:
+          !type:DamageTrigger
+          damage: 300
+        behaviors:
+          - !type:PopupBehavior
+            popup: storm-array-rumble
+            popupType: LargeCaution
+          - !type:SpawnEntitiesBehavior
+            spawn:
+              EffectSparks:
+                min: 1
+                max: 5
+          - !type:PlaySoundBehavior
+            sound:
+              collection: MetalBreak
+  - type: AtmosDevice
+    requireAnchored: true
+  - type: StormArray
+    inletPos:   1, 0
+    outletPos: -1, 0
+    inletRot:   90
+    outletRot: -90
