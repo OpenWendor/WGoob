@@ -1,0 +1,11 @@
+- type: gameMap
+  id: TP14GameMapWasteWater
+  mapName: Waste Water
+  mapPath: /Maps/_TP/waste-water.yml
+  minPlayers: 0
+  stations:
+    WasteWater:
+      stationProto: StandardStationArena
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: "Waste Water"

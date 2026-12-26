@@ -1,0 +1,79 @@
+# Erida start
+- type: entity
+  parent: BaseWall
+  id: TP14WallRockIndestructible
+  name: indestructible rock wall
+  suffix: Trieste
+  description: A solid rock face hardened by immense pressure.
+  components:
+  - type: Transform
+    noRot: true
+  - type: Icon
+    sprite: _TP/Structures/Walls/rock.rsi
+    state: rock_asteroid
+  - type: Sprite
+    sprite: _TP/Structures/Walls/rock.rsi
+    layers:
+    - state: rock_asteroid
+    - map: [ "enum.EdgeLayer.South" ]
+      state: rock_asteroid_south
+    - map: [ "enum.EdgeLayer.East" ]
+      state: rock_asteroid_east
+    - map: [ "enum.EdgeLayer.North" ]
+      state: rock_asteroid_north
+    - map: [ "enum.EdgeLayer.West" ]
+      state: rock_asteroid_west
+  - type: IconSmooth
+    key: walls
+    mode: NoSprite
+  - type: SmoothEdge
+
+- type: entity
+  parent: BaseSign
+  id: TP14SignDirectionalLadder
+  name: ladder sign
+  suffix: Trieste
+  description: Points towards the ladder.
+  components:
+  - type: Sprite
+    sprite: _TP/Structures/Wallmounts/WallSigns/centered.rsi
+    noRot: true
+    snapCardinals: false
+    drawdepth: WallMountedItems
+    layers:
+    - state: overlay
+    - state: background
+      color: "#C4A484"
+    - state: text_ladder
+
+- type: entity
+  parent: BaseSign
+  id: TPSignWaste
+  name: waste ladder sign
+  suffix: Trieste
+  description: Marks the ladder to the surface.
+  components:
+  - type: Sprite
+    sprite: _TP/Structures/Wallmounts/Signs/misc.rsi
+    state: waste
+
+- type: entity
+  parent: FloorWaterEntity
+  id: TP14WasteWaterOcean
+  name: ocean water
+  suffix: Trieste
+  description: Cold and salty.
+  components:
+  - type: Sprite
+    sprite: _TP/Tiles/Planet/wastewater.rsi
+    layers:
+    - state: water
+  - type: TriesteOcean
+  - type: SolutionContainerManager
+    solutions:
+      pool:
+        maxVol: 7680
+        reagents:
+        - ReagentId: SeaWater
+          Quantity: 7680
+# Erida end

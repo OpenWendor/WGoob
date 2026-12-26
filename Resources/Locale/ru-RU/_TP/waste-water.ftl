@@ -1,0 +1,15 @@
+station-beacon-wastes = Сточные воды
+reagent-name-seawater = морская вода
+reagent-desc-seawater = Холодная и солёная.
+ent-TP14WallRockIndestructible = несокрушимая скала
+    .suffix = Триест
+    .desc = Под огромным давлением порода спрессовалась в монолит.
+ent-TP14SignDirectionalLadder = указатель лестницы
+    .suffix = Триест
+    .desc = Показывает, в какой стороне лестница.
+ent-TPSignWaste = табличка «Выход на поверхность»
+    .suffix = Триест
+    .desc = Здесь можно подняться на поверхность по лестнице.
+ent-TP14WasteWaterOcean = океанская вода
+    .suffix = Триест
+    .desc = Холодная и солёная.

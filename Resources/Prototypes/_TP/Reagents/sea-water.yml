@@ -1,0 +1,10 @@
+- type: reagent
+  id: SeaWater
+  name: reagent-name-seawater
+  desc: reagent-desc-seawater
+  physicalDesc: reagent-physical-desc-odorless
+  flavor: salty
+  color: "#135c4f"
+  recognizable: true
+  boilingPoint: 100
+  meltingPoint: 0
