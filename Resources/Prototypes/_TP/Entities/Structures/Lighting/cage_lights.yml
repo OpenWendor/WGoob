@@ -1,0 +1,95 @@
+# Erida start
+- type: entity
+  parent: LedLightBulb
+  id: TP14MarineLightBulb
+  name: marine light bulb
+  description: A low-power bulb for underwater light fixtures.
+  suffix: Trieste
+  components:
+  - type: LightBulb
+    color: "#B4FCF0"
+    PowerUse: 5
+
+- type: entity
+  parent: PoweredSmallLightEmpty
+  id: TP14EmptyCageLight
+  name: cage light
+  description: A wall light with a protective metal cage.
+  suffix: Trieste, Empty
+  components:
+  - type: Sprite
+    sprite: _TP/Structures/Wallmounts/Lighting/cage_light.rsi
+    offset: 0, 0
+
+- type: entity
+  parent: TP14EmptyCageLight
+  id: TP14CageLight
+  suffix: Trieste
+  components:
+  - type: Sprite
+    state: base
+  - type: PointLight
+    enabled: true
+  - type: PoweredLight
+    hasLampOnSpawn: LightBulb
+
+- type: entity
+  parent: TP14CageLight
+  id: TP14DimCageLight
+  suffix: Trieste, Dim
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: DimLightBulb
+  - type: DamageOnInteract
+    damage:
+      types:
+        Heat: 1
+
+- type: entity
+  parent: TP14CageLight
+  id: TP14LEDCageLight
+  suffix: Trieste, LED
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LedLightBulb
+  - type: DamageOnInteract
+    damage:
+      types:
+        Heat: 1
+
+- type: entity
+  parent: TP14CageLight
+  id: TP14WarmCageLight
+  suffix: Trieste, Warm
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: WarmLightBulb
+
+- type: entity
+  parent: TP14CageLight
+  id: TP14CoolCageLight
+  suffix: Trieste, Cool
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: TP14MarineLightBulb
+  - type: DamageOnInteract
+    damage:
+      types:
+        Heat: 1
+
+- type: entity
+  parent: TP14CageLight
+  id: TP14WaterproofCageLight
+  suffix: Trieste, Waterproof
+  components:
+  - type: InGas
+    damagedByGas: false
+
+- type: entity
+  parent: TP14CoolCageLight
+  id: TP14CoolWaterproofCageLight
+  suffix: Trieste, Cool, Waterproof
+  components:
+  - type: InGas
+    damagedByGas: false
+# Erida end

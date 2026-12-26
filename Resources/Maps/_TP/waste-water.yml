@@ -5207,7 +5207,7 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: 33.41885,-46.092445
-- proto: FloorWaterEntity
+- proto: TP14FloorWater
   entities:
   - uid: 3
     components:

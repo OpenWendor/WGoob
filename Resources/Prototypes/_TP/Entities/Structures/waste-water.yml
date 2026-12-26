@@ -59,15 +59,21 @@
 
 - type: entity
   parent: FloorWaterEntity
-  id: TP14WasteWaterOcean
-  name: ocean water
+  id: TP14FloorWater
   suffix: Trieste
-  description: Cold and salty.
   components:
   - type: Sprite
     sprite: _TP/Tiles/Planet/wastewater.rsi
     layers:
     - state: water
+
+- type: entity
+  parent: TP14FloorWater
+  id: TP14WasteWaterOcean
+  name: ocean water
+  suffix: Trieste
+  description: Cold and salty.
+  components:
   - type: TriesteOcean
   - type: SolutionContainerManager
     solutions:

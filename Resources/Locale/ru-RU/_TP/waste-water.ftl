@@ -13,3 +13,6 @@ ent-TPSignWaste = табличка «Выход на поверхность»
 ent-TP14WasteWaterOcean = океанская вода
     .suffix = Триест
     .desc = Холодная и солёная.
+ent-TP14FloorWater = вода
+    .suffix = Триест
+    .desc = На тёмной поверхности едва заметна рябь.

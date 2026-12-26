@@ -1,0 +1,12 @@
+- type: parallax
+  id: TP14OceanSurface
+  layers:
+  - texture: !type:ImageParallaxTextureSource
+      path: "/Textures/_TP/Parallaxes/surface.png"
+    slowness: 0.98
+    scrolling: "0.025, -0.01"
+  - texture: !type:ImageParallaxTextureSource
+      path: "/Textures/_TP/Parallaxes/ripples.png"
+    slowness: 0.98
+    scrolling: "-0.04, 0.015"
+  layersLQUseHQ: true
