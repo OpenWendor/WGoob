@@ -1,0 +1,113 @@
+# Erida start
+- type: entity
+  id: RandomForagePlant
+  parent: MarkerBase
+  name: random forage plant spawner
+  suffix: Trieste
+  categories: [ Spawner ]
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: plant
+      sprite: _TP/Objects/Flora/Forage/trenchlight_weed.rsi
+  - type: RandomSpawner
+    prototypes:
+    - SerpentsMane
+    - TrenchlightWeed
+    chance: 0.6
+
+- type: entity
+  id: BaseTriesteForagePlant
+  abstract: true
+  parent: BaseStructure
+  suffix: Trieste
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        hard: false
+  - type: InteractionOutline
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 15
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Sprite
+    layers:
+    - state: plant
+      map: [ "plant" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ForageVisuals.Regrowing:
+        plant:
+          True: { state: plant-regrowing }
+          False: { state: plant }
+
+- type: entity
+  parent: BaseTriesteForagePlant
+  id: SerpentsMane
+  name: serpent's mane
+  description: Its swaying stalk resembles a sea snake.
+  components:
+  - type: Sprite
+    sprite: _TP/Objects/Flora/Forage/serpents_mane.rsi
+  - type: TriesteForage
+    produce: SerpentsManeBulb
+
+- type: entity
+  parent: BaseTriesteForagePlant
+  id: TrenchlightWeed
+  name: trenchlight weed
+  description: A deep-sea weed brought here by freighters from Limoris-2b.
+  components:
+  - type: Sprite
+    sprite: _TP/Objects/Flora/Forage/trenchlight_weed.rsi
+  - type: TriesteForage
+    produce: TrenchlightLeaf
+
+- type: entity
+  id: BaseTriesteProduce
+  parent: FoodProduceBase
+  abstract: true
+  suffix: Trieste
+  components:
+  - type: FlavorProfile
+    flavors:
+    - spaceshroom
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+
+- type: entity
+  parent: BaseTriesteProduce
+  id: SerpentsManeBulb
+  name: serpent's mane bulb
+  description: A bulb from the base of a serpent's mane stalk.
+  components:
+  - type: Sprite
+    sprite: _TP/Objects/Flora/Forage/serpents_mane.rsi
+    state: bulb
+    scale: 0.7, 0.7
+
+- type: entity
+  parent: BaseTriesteProduce
+  id: TrenchlightLeaf
+  name: trenchlight leaf
+  description: Expedition crews often take these leaves along as a snack.
+  components:
+  - type: Sprite
+    sprite: _TP/Objects/Flora/Forage/trenchlight_weed.rsi
+    state: leaf
+    scale: 0.7, 0.7
+# Erida end
