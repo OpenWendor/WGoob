@@ -131,6 +131,9 @@ namespace Content.Server.Atmos.EntitySystems
             if (!SpaceWind)
                 return;
 
+            if (tile.Air != null && tile.Air.GetMoles(Gas.Water) > 150) // Erida edit
+                return;
+
             // Used by ExperiencePressureDifference to correct push/throw directions from tile-relative to physics world.
             var gridWorldRotation = _transformSystem.GetWorldRotation(gridAtmosphere);
 

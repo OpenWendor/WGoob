@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Shared.Access.Systems;
+using Content.Shared.Atmos;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Verbs;
 
@@ -47,6 +48,17 @@ public sealed partial class WaterInteractionSystem
             return;
 
         var tile = _transform.GetGridOrMapTilePosition(ent, xform);
+        if (water.AtmosphericMode)
+        {
+            if (_atmos.GetTileMixture((ent.Owner, xform), excite: true) is not { Immutable: false } air)
+                return;
+
+            var moles = _solutions.RemoveReagent(tank.Value, "Water", CanisterCapacity).Float();
+            if (moles > 0)
+                air.AdjustMoles(Gas.Water, moles / CanisterCapacity * FullCanisterMoles);
+            return;
+        }
+
         if (water.ImmutableTiles.Contains(tile))
             return;
 

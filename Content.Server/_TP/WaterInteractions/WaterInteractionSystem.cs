@@ -5,6 +5,7 @@
 using Content.Server.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared._TP.WaterInteractions;
+using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
@@ -51,7 +52,11 @@ public sealed partial class WaterInteractionSystem : EntitySystem
 
     private float GetMoles(EntityUid uid, TriesteWaterComponent water)
     {
-        var tile = _transform.GetGridOrMapTilePosition(uid, Transform(uid));
+        var xform = Transform(uid);
+        var tile = _transform.GetGridOrMapTilePosition(uid, xform);
+        if (water.AtmosphericMode)
+            return _atmos.GetTileMixture((uid, xform))?.GetMoles(Gas.Water) ?? 0f;
+
         return water.MolesAt(tile);
     }
 

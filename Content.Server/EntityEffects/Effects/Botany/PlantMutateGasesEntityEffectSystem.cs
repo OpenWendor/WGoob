@@ -20,7 +20,7 @@ public sealed partial class PlantMutateExudeGasesEntityEffectSystem : EntityEffe
 
         // Add a random amount of a random gas to this gas dictionary
         float amount = _random.NextFloat(args.Effect.MinValue, args.Effect.MaxValue);
-        var gas = _random.Pick(Enum.GetValues(typeof(Gas)).Cast<Gas>().ToList());
+        var gas = _random.Pick(Enum.GetValues(typeof(Gas)).Cast<Gas>().Where(p => p != Gas.Water).ToList()); // Erida edit
 
         if (!gasses.TryAdd(gas, amount))
         {
@@ -42,7 +42,7 @@ public sealed partial class PlantMutateConsumeGasesEntityEffectSystem : EntityEf
 
         // Add a random amount of a random gas to this gas dictionary
         var amount = _random.NextFloat(args.Effect.MinValue, args.Effect.MaxValue);
-        var gas = _random.Pick(Enum.GetValues(typeof(Gas)).Cast<Gas>().ToList());
+        var gas = _random.Pick(Enum.GetValues(typeof(Gas)).Cast<Gas>().Where(p => p != Gas.Water).ToList()); // Erida edit
 
         if (!gasses.TryAdd(gas, amount))
         {

@@ -43,6 +43,9 @@ public sealed partial class WaterInteractionSystem
 
     private void UpdateFlow(EntityUid uid, TriesteWaterComponent water, float frameTime)
     {
+        if (water.AtmosphericMode)
+            return;
+
         if (water.Tiles.Count == 0 || !TryComp<MapGridComponent>(uid, out var grid))
             return;
 

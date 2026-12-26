@@ -102,3 +102,17 @@
   color: 3a758c
   reagent: Frezon
   pricePerMole: 3 # Goobstation - Gas Prices
+
+# erida edit
+- type: gas
+  id: Water
+  name: gas-water
+  abbreviation: gas-water-abbreviation
+  specificHeat: 40
+  heatCapacityRatio: 1.33
+  molarMass: 18
+  gasOverlaySprite: /Textures/_TP/Effects/atmospherics.rsi
+  gasOverlayState: water
+  color: "#135C4F"
+  reagent: SeaWater
+  pricePerMole: 0

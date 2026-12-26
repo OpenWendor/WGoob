@@ -13,6 +13,7 @@ public sealed partial class TriesteWaterComponent : Component
     [DataField] public float DefaultMoles;
     [DataField] public Dictionary<Vector2i, float> Tiles = [];
     [DataField] public HashSet<Vector2i> ImmutableTiles = [];
+    [DataField] public bool AtmosphericMode;
     public float Elapsed;
     public float FlowElapsed;
     public bool FlowInitialized;

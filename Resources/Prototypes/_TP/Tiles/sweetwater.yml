@@ -1,0 +1,21 @@
+# Ported from https://github.com/Pixeltheaertist/Trieste-Port-14
+# Erida start
+
+- type: tile
+  parent: FloorTechMaint3
+  id: TP14FloorSteelGrateMaints
+  name: tp14-tiles-steel-grated-maints
+  sprite: /Textures/_TP/Tiles/steel-grated-maints.png
+
+- type: tile
+  parent: FloorTechMaint3
+  id: TP14FloorRustGrateMaints
+  name: tp14-tiles-rust-grated-maints
+  sprite: /Textures/_TP/Tiles/rust-grated-maints.png
+
+- type: tile
+  parent: FloorTechMaint3
+  id: TP14FloorOldRustMaints
+  name: tp14-tiles-old-rust-maints
+  sprite: /Textures/_TP/Tiles/old-rust-maints.png
+# Erida end
