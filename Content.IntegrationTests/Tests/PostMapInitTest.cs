@@ -176,6 +176,7 @@ namespace Content.IntegrationTests.Tests
             "Snowball",
             "Submarine",
             "TestTeg",        // Dev map
+            "TP14GameMapTrieste", // Erida edit
             "TP14GameMapWasteWater", // Erida edit
             // Goob end
         };

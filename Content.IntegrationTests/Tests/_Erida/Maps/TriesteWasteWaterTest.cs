@@ -5,12 +5,18 @@ using Content.Server._TP.Falling;
 using Content.Server._TP.Ladder;
 using Content.Server._TP.WaterInteractions;
 using Content.Server.GameTicking;
+using Content.Shared.Access.Systems;
+using Content.Shared.CCVar;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Chemistry.Reaction;
 using Content.Shared.Decals;
 using Content.Shared.Light.Components;
 using Content.Shared.Maps;
+using Content.Shared.Verbs;
 using Robust.Shared.EntitySerialization;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Localization;
+using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._Erida.Maps;
@@ -75,6 +81,102 @@ public sealed class TriesteWasteWaterTest
             Assert.That(em.AllComponentsList<FallingDestinationComponent>().Any(e => server.Transform(e.Uid).MapID == map), Is.True);
         });
         await pair.RunTicksSync(2);
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task LoadTrieste()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        await server.WaitAssertion(() =>
+        {
+            var em = server.EntMan;
+            ProtoId<GameMapPrototype> trieste = "TP14GameMapTrieste";
+            var proto = server.ResolveDependency<IPrototypeManager>().Index(trieste);
+            var options = DeserializationOptions.Default with { InitializeMaps = true };
+            var grids = server.System<GameTicker>().LoadGameMap(proto, out var map, options);
+            var grid = grids.Single();
+            var water = em.GetComponent<TriesteWaterComponent>(grid);
+            Assert.That(water.Tiles, Has.Count.EqualTo(29));
+            Assert.That(water.MolesAt(new Vector2i(12, 26)), Is.EqualTo(727.496f));
+            var canisters = em.AllComponentsList<TriesteWaterCanisterComponent>()
+                .Where(e => server.Transform(e.Uid).MapID == map).ToList();
+            Assert.That(canisters, Has.Count.EqualTo(9));
+            var canister = canisters.First().Uid;
+            var tile = server.System<SharedTransformSystem>().GetGridOrMapTilePosition(canister, server.Transform(canister));
+            var before = water.MolesAt(tile);
+            var coords = em.System<SharedTransformSystem>().GetMapCoordinates(canister);
+            var user = em.Spawn("EngineeringIDCard", coords);
+            var access = server.System<SharedAccessSystem>();
+            ActivationVerb? GetRelease()
+            {
+                var verbs = new GetVerbsEvent<ActivationVerb>(user, canister, null, null, true, true, true, []);
+                em.EventBus.RaiseLocalEvent(canister, verbs);
+                return verbs.Verbs.SingleOrDefault(v => v.Text == Loc.GetString("tp-water-canister-release"));
+            }
+
+            access.TrySetTags(user, ["Engineering"]);
+            var release = GetRelease();
+            Assert.That(release, Is.Not.Null);
+            access.TrySetTags(user, ["Medical"]);
+            Assert.That(GetRelease(), Is.Null);
+            release!.Act!();
+            Assert.That(water.MolesAt(tile), Is.EqualTo(before));
+            access.TrySetTags(user, ["Research"]);
+            GetRelease()!.Act!();
+            Assert.That(water.MolesAt(tile), Is.EqualTo(before + 2769.36f).Within(0.01f));
+            Assert.That(GetRelease(), Is.Null);
+
+            var liquids = server.System<SharedSolutionContainerSystem>();
+            var chemistry = server.System<ChemicalReactionSystem>();
+            var mixer = em.AllComponentsList<ReactionMixerComponent>().Single(e =>
+                em.GetComponent<MetaDataComponent>(e.Uid).EntityPrototype?.ID == "TP14Incubator").Component;
+            foreach (var (juice, product) in new[] { ("JuiceApple", "Vinegar"), ("JuiceGrape", "Wine") })
+            {
+                var vial = em.Spawn("ChemistryEmptyVial", coords);
+                Assert.That(liquids.TryGetSolution(vial, "beaker", out var solution), Is.True);
+                liquids.TryAddReagent(solution!.Value, juice, 5);
+                chemistry.FullyReactSolution(solution.Value);
+                Assert.That(liquids.GetTotalPrototypeQuantity(vial, juice).Float(), Is.EqualTo(5));
+                chemistry.FullyReactSolution(solution.Value, mixer);
+                Assert.That(liquids.GetTotalPrototypeQuantity(vial, product).Float(), Is.EqualTo(5));
+            }
+
+            Assert.That(em.HasComponent<RoofComponent>(grid), Is.True);
+            Assert.That(em.HasComponent<DecalGridComponent>(grid), Is.True);
+            Assert.That(em.AllComponentsList<LadderComponent>().Any(e => server.Transform(e.Uid).MapID == map), Is.True);
+        });
+        await pair.RunTicksSync(2);
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task TriesteLinksToWasteWater()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings
+        {
+            DummyTicker = false,
+            Connected = true,
+            InLobby = true,
+            Dirty = true,
+        });
+        var server = pair.Server;
+        var ticker = server.System<GameTicker>();
+        server.CfgMan.SetCVar(CCVars.GameMap, "TP14GameMapTrieste");
+        ticker.ToggleReadyAll(true);
+        await server.WaitPost(() => ticker.StartRound());
+        await pair.RunTicksSync(10);
+        await server.WaitAssertion(() =>
+        {
+            var em = server.EntMan;
+            var grid = em.AllComponentsList<TriesteWaterComponent>().Single().Uid;
+            var map = server.Transform(grid).MapUid!.Value;
+            var destination = em.GetComponent<TriesteComponent>(map).Destination;
+            Assert.That(destination, Is.Not.Null);
+            var lower = server.Transform(destination!.Value).MapUid!.Value;
+            Assert.That(em.GetComponent<MetaDataComponent>(lower).EntityName, Is.EqualTo("Waste Water"));
+        });
         await pair.CleanReturnAsync();
     }
 }

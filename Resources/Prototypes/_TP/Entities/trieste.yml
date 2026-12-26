@@ -1,0 +1,357 @@
+# Ported from https://github.com/Pixeltheaertist/Trieste-Port-14
+# Erida start
+
+- type: entity
+  parent: BaseSign
+  id: TPSignDivingBell
+  name: diving bell sign
+  suffix: Trieste
+  components:
+  - type: Sprite
+    sprite: _TP/Structures/Wallmounts/Signs/misc.rsi
+    state: DivingBell
+
+- type: entity
+  parent: BaseSign
+  id: TPSignDrop
+  name: drop warning sign
+  suffix: Trieste
+  components:
+  - type: Sprite
+    sprite: _TP/Structures/Wallmounts/Signs/misc.rsi
+    state: drop
+
+- type: entity
+  parent: BaseSign
+  id: TPSignJellid
+  name: Jellid sign
+  suffix: Trieste
+  components:
+  - type: Sprite
+    sprite: _TP/Structures/Wallmounts/Signs/misc.rsi
+    state: Jellid
+
+- type: entity
+  parent: ClothingHeadBase
+  id: TP14ClothingHeadBucketBlack
+  name: black bucket hat
+  suffix: Trieste
+  components:
+  - type: Sprite
+    sprite: _TP/Clothing/Head/Hats/BucketHats/bucket_color.rsi
+    color: "#3f3f3f"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#3f3f3f"
+      right:
+      - state: inhand-right
+        color: "#3f3f3f"
+  - type: Clothing
+    sprite: _TP/Clothing/Head/Hats/BucketHats/bucket_color.rsi
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#3f3f3f"
+
+- type: entity
+  parent: ClothingHeadBase
+  id: TP14ClothingHeadBucketBlue
+  name: blue bucket hat
+  suffix: Trieste
+  components:
+  - type: Sprite
+    sprite: _TP/Clothing/Head/Hats/BucketHats/bucket_color.rsi
+    color: "#52aecc"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#52aecc"
+      right:
+      - state: inhand-right
+        color: "#52aecc"
+  - type: Clothing
+    sprite: _TP/Clothing/Head/Hats/BucketHats/bucket_color.rsi
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#52aecc"
+
+- type: entity
+  parent: ClothingHeadBase
+  id: TP14ClothingHeadBucketLightBrown
+  name: light brown bucket hat
+  suffix: Trieste
+  components:
+  - type: Sprite
+    sprite: _TP/Clothing/Head/Hats/BucketHats/bucket_color.rsi
+    color: "#c59431"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#c59431"
+      right:
+      - state: inhand-right
+        color: "#c59431"
+  - type: Clothing
+    sprite: _TP/Clothing/Head/Hats/BucketHats/bucket_color.rsi
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        color: "#c59431"
+
+- type: entity
+  parent: ClothingMaskBase
+  id: TP14ClothingMaskStraw
+  name: straw
+  suffix: Trieste
+  components:
+  - type: Sprite
+    sprite:  _TP/Clothing/Mask/straw.rsi
+  - type: Clothing
+    sprite:  _TP/Clothing/Mask/straw.rsi
+  - type: Item
+    size: Tiny
+    sprite: _TP/Clothing/Mask/straw.rsi
+
+- type: entity
+  parent: BaseItem
+  id: TP14CuttingBoard
+  name: cutting board
+  suffix: Trieste
+  components:
+  - type: Clickable
+  - type: PlaceableSurface
+  - type: Sprite
+    sprite: _TP/Objects/Tools/kitchen.rsi
+    state: cutting-board
+    drawdepth: SmallObjects
+
+- type: entity
+  parent: ClosetSteelBase
+  id: TP14LockerMedicineUnlockedFilled
+  name: broken medicine locker
+  suffix: Trieste
+  components:
+  - type: EntityStorageVisuals
+    stateBaseClosed: med
+    stateDoorOpen: med_open
+    stateDoorClosed: med_door
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: LockerFillMedicine
+
+- type: entity
+  parent: MarkerBase
+  id: TP14CritterMarker
+  name: vent critter spawn
+  suffix: Trieste
+  components:
+  - type: VentCritterSpawnLocation
+  - type: Sprite
+    layers:
+    - state: green
+
+- type: entity
+  parent: WaterTankFull
+  id: TP14WaterCanister
+  name: water canister
+  suffix: Trieste
+  components:
+  - type: TriesteWaterCanister
+  - type: AccessReader
+    access: [[Atmospherics], [Engineering], [Research]]
+
+- type: entity
+  parent: AirlockHatchMaint
+  id: TP14HatchCommand
+  name: maintenance hatch
+  suffix: Trieste
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsCommand ]
+  - type: Wires
+    layoutId: AirlockCommand
+
+- type: entity
+  parent: AirlockHatchMaint
+  id: TP14HatchCaptain
+  name: maintenance hatch
+  suffix: Trieste
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsCaptain ]
+  - type: Wires
+    layoutId: AirlockCommand
+
+- type: entity
+  parent: MobSlug
+  id: TP14Daisy
+  name: Daisy
+  suffix: Trieste
+  components:
+  - type: Sprite
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      sprite: _TP/Mobs/Animals/sea-bunny.rsi
+      state: sea-rabbit-idle
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: sea-rabbit-idle
+      Critical:
+        Base: sea-rabbit-dead
+      Dead:
+        Base: sea-rabbit-dead
+  - type: AbyssalProtected
+  - type: WaterBlocker
+
+- type: entity
+  parent: MarkerBase
+  id: TP14SpawnDaisy
+  name: Daisy spawner
+  suffix: Trieste
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+  - type: ConditionalSpawner
+    prototypes: [ TP14Daisy ]
+
+- type: entity
+  parent: MobSlug
+  id: TP14Fish
+  name: Fish
+  suffix: Trieste
+  components:
+  - type: Sprite
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      sprite: _TP/Mobs/Animals/fish.rsi
+      state: fish-0
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: fish-0
+      Critical:
+        Base: splat-0
+      Dead:
+        Base: splat-0
+  - type: AbyssalProtected
+  - type: WaterBlocker
+
+- type: entity
+  parent: MarkerBase
+  id: TP14SpawnFish
+  name: Fish spawner
+  suffix: Trieste
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+  - type: ConditionalSpawner
+    prototypes: [ TP14Fish ]
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: TP14ColdplateMachineCircuitboard
+  name: coldplate machine board
+  suffix: Trieste
+  components:
+  - type: MachineBoard
+    prototype: TP14ChemistryColdplate
+    stackRequirements:
+      Manipulator: 2
+      Glass: 1
+
+- type: entity
+  parent: ChemistryHotplate
+  id: TP14ChemistryColdplate
+  name: coldplate
+  suffix: Trieste
+  components:
+  - type: SolutionHeater
+    heatPerSecond: -160
+  - type: Machine
+    board: TP14ColdplateMachineCircuitboard
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: TP14IncubatorMachineCircuitboard
+  name: incubator machine board
+  suffix: Trieste
+  components:
+  - type: MachineBoard
+    prototype: TP14Incubator
+    stackRequirements:
+      Manipulator: 2
+      Glass: 1
+      Steel: 1
+
+- type: entity
+  parent: BaseTabletopChemicalMachine
+  id: TP14Incubator
+  name: incubator
+  suffix: Trieste
+  components:
+  - type: SolutionContainerMixer
+    mixDuration: 30
+    mixingSound:
+      path: /Audio/Machines/buzz_loop.ogg
+      params:
+        volume: -5
+  - type: ReactionMixer
+    reactionTypes:
+    - TP14Incubation
+  - type: Sprite
+    sprite: _TP/Structures/Machines/Medical/incubator.rsi
+    offset: "0.0,0.4"
+    layers:
+    - state: base
+    - state: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      shader: unshaded
+  - type: GenericVisualizer
+    visuals:
+      enum.SolutionContainerMixerVisuals.Mixing:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: {state: "heating"}
+          False: {state: "unshaded"}
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: True }
+          False: { visible: False }
+  - type: Machine
+    board: TP14IncubatorMachineCircuitboard
+
+- type: mixingCategory
+  id: TP14Incubation
+  verbText: tp-mixing-verb-incubation
+  icon:
+    sprite: _TP/Structures/Machines/Medical/incubator.rsi
+    state: base
+
+- type: reaction
+  id: TP14GrapeFermentation
+  requiredMixerCategories: [TP14Incubation]
+  reactants:
+    JuiceGrape:
+      amount: 1
+  products:
+    Wine: 1
+
+- type: reaction
+  id: TP14AppleFermentation
+  requiredMixerCategories: [TP14Incubation]
+  reactants:
+    JuiceApple:
+      amount: 1
+  products:
+    Vinegar: 1
+# Erida end
