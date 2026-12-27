@@ -1,0 +1,178 @@
+# Ported from https://github.com/Pixeltheaertist/Trieste-Port-14
+# Erida start
+
+- type: entity
+  id: TP14SettlerIDCard
+  parent: IDCardStandard
+  name: settler ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: default
+    - state: idpassenger
+  - type: Access
+    tags: [ Maintenance ]
+
+- type: startingGear
+  id: TP14SettlerGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLoungewear
+    shoes: ClothingShoesLeather
+    id: TP14SettlerIDCard
+    back: ClothingBackpackSatchelLeather
+    outerClothing: ClothingOuterCoatBomber
+    gloves: ClothingHandsGlovesFingerless
+    pocket1: FlashlightLantern
+    pocket2: CrowbarRed
+  storage:
+    back:
+    - TP14EmergencyBeacon
+
+- type: entity
+  id: TP14SettlerSpawnerBase
+  abstract: true
+  parent: MarkerBase
+  name: settler spawner
+  components:
+  - type: GhostRole
+    name: tp-settler-name
+    description: tp-settler-description
+    rules: ghost-role-information-nonantagonist-rules
+    mindRoles: [ MindRoleGhostRoleFreeAgentHarmless ]
+    raffle:
+      settings: default
+  - type: Sprite
+    layers:
+    - state: red
+    - sprite: Structures/Decoration/banner.rsi
+      state: banner-yellow
+
+- type: entity
+  id: TP14SettlerBase
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: RandomHumanoidAppearance
+  - type: Loadout
+    prototypes: [ TP14SettlerGear ]
+    roleLoadout: [ RoleSurvivalStandard ]
+  - type: GhostTakeoverAvailable
+
+- type: entity
+  id: TP14PlanetarySettlerSpawnerHuman
+  parent: TP14SettlerSpawnerBase
+  suffix: Sweetwater, Human
+  components:
+  - type: GhostRoleMobSpawner
+    prototype: TP14MobHumanSettler
+
+- type: entity
+  id: TP14MobHumanSettler
+  parent: [ MobHuman, TP14SettlerBase ]
+  name: Human settler
+
+- type: entity
+  id: TP14PlanetarySettlerSpawnerArachnid
+  parent: TP14SettlerSpawnerBase
+  suffix: Sweetwater, Arachnid
+  components:
+  - type: GhostRoleMobSpawner
+    prototype: TP14MobArachnidSettler
+
+- type: entity
+  id: TP14MobArachnidSettler
+  parent: [ MobArachnid, TP14SettlerBase ]
+  name: Arachnid settler
+
+- type: entity
+  id: TP14PlanetarySettlerSpawnerDiona
+  parent: TP14SettlerSpawnerBase
+  suffix: Sweetwater, Diona
+  components:
+  - type: GhostRoleMobSpawner
+    prototype: TP14MobDionaSettler
+
+- type: entity
+  id: TP14MobDionaSettler
+  parent: [ MobDiona, TP14SettlerBase ]
+  name: Diona settler
+
+- type: entity
+  id: TP14PlanetarySettlerSpawnerHydrakin
+  parent: TP14SettlerSpawnerBase
+  suffix: Sweetwater, Hydrakin
+  components:
+  - type: GhostRoleMobSpawner
+    prototype: TP14MobHydrakinSettler
+
+- type: entity
+  id: TP14MobHydrakinSettler
+  parent: [ MobHydrakin, TP14SettlerBase ]
+  name: Hydrakin settler
+
+- type: entity
+  id: TP14PlanetarySettlerSpawnerReptilian
+  parent: TP14SettlerSpawnerBase
+  suffix: Sweetwater, Reptilian
+  components:
+  - type: GhostRoleMobSpawner
+    prototype: TP14MobReptilianSettler
+
+- type: entity
+  id: TP14MobReptilianSettler
+  parent: [ MobReptilian, TP14SettlerBase ]
+  name: Reptilian settler
+
+- type: entity
+  id: TP14PlanetarySettlerSpawnerMoth
+  parent: TP14SettlerSpawnerBase
+  suffix: Sweetwater, Moth
+  components:
+  - type: GhostRoleMobSpawner
+    prototype: TP14MobMothSettler
+
+- type: entity
+  id: TP14MobMothSettler
+  parent: [ MobMoth, TP14SettlerBase ]
+  name: Moth settler
+
+- type: entity
+  id: TP14PlanetarySettlerSpawnerSlimePerson
+  parent: TP14SettlerSpawnerBase
+  suffix: Sweetwater, SlimePerson
+  components:
+  - type: GhostRoleMobSpawner
+    prototype: TP14MobSlimePersonSettler
+
+- type: entity
+  id: TP14MobSlimePersonSettler
+  parent: [ MobSlimePerson, TP14SettlerBase ]
+  name: SlimePerson settler
+
+- type: entity
+  id: TP14PlanetarySettlerSpawnerVulpkanin
+  parent: TP14SettlerSpawnerBase
+  suffix: Sweetwater, Vulpkanin
+  components:
+  - type: GhostRoleMobSpawner
+    prototype: TP14MobVulpkaninSettler
+
+- type: entity
+  id: TP14MobVulpkaninSettler
+  parent: [ MobVulpkanin, TP14SettlerBase ]
+  name: Vulpkanin settler
+
+- type: entity
+  id: TP14PlanetarySettlerSpawnerVox
+  parent: TP14SettlerSpawnerBase
+  suffix: Sweetwater, Vox
+  components:
+  - type: GhostRoleMobSpawner
+    prototype: TP14MobVoxSettler
+
+- type: entity
+  id: TP14MobVoxSettler
+  parent: [ MobVox, TP14SettlerBase ]
+  name: Vox settler
+
+# Erida end
