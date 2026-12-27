@@ -1,0 +1,29 @@
+# Ported from https://github.com/Pixeltheaertist/Trieste-Port-14
+# Erida start
+
+- type: entity
+  parent: MarkerBase
+  id: TP14DeathWhaleSpawnLocation
+  name: deathwhale migration point
+  components:
+  - type: DeathWhaleSpawnLocation
+  - type: Sprite
+    layers:
+    - state: blue
+
+- type: entity
+  id: TP14DeathWhale
+  name: deathwhale
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: PointLight
+    radius: 20
+    energy: 40
+    color: "#FFA400"
+  - type: AmbientSound
+    range: 30
+    volume: -15
+    sound:
+      path: /Audio/_TP/Effects/whale_groan.ogg
+
+# Erida end
