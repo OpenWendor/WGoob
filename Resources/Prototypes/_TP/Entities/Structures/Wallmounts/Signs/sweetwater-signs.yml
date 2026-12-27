@@ -1,0 +1,65 @@
+# Ported from https://github.com/Pixeltheaertist/Trieste-Port-14
+# Erida start
+
+- type: entity
+  parent: BaseSign
+  abstract: true
+  id: TP14BaseSignDirectionalSweetwater
+  components:
+  - type: Sprite
+    sprite: _TP/Structures/Wallmounts/WallSigns/centered.rsi
+    noRot: true
+    snapCardinals: false
+    drawdepth: WallMountedItems
+
+- type: entity
+  parent: TP14BaseSignDirectionalSweetwater
+  id: TP14SignDirectionalPetrochem
+  name: petrochem wall sign
+  suffix: Sweetwater
+  components:
+  - type: Sprite
+    layers:
+    - state: overlay
+    - state: background
+      color: "#800080"
+    - state: text_petrochem
+
+- type: entity
+  parent: TP14BaseSignDirectionalSweetwater
+  id: TP14SignDirectionalExped
+  name: expeditionary wall sign
+  suffix: Sweetwater
+  components:
+  - type: Sprite
+    layers:
+    - state: overlay
+    - state: background
+      color: "#808080"
+    - state: text_exped
+
+- type: entity
+  parent: TP14BaseSignDirectionalSweetwater
+  id: TP14SignDirectionalAirlock
+  name: airlock wall sign
+  suffix: Sweetwater
+  components:
+  - type: Sprite
+    layers:
+    - state: overlay
+    - state: background
+      color: "#C4A484"
+    - state: text_airlock
+
+- type: entity
+  parent: BaseSign
+  id: TPSignWater
+  name: water sign
+  suffix: Sweetwater
+  description: A sign warning that the area ahead is nothing but cold, crushing water.
+  components:
+  - type: Sprite
+    sprite: _TP/Structures/Wallmounts/Signs/misc.rsi
+    state: water
+
+# Erida end

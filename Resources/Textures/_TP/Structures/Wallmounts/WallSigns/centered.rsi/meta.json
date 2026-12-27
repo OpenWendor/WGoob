@@ -18,6 +18,18 @@
     {
       "name": "text_ladder",
       "directions": 4
+    },
+    {
+      "name": "text_petrochem",
+      "directions": 4
+    },
+    {
+      "name": "text_airlock",
+      "directions": 4
+    },
+    {
+      "name": "text_exped",
+      "directions": 4
     }
   ]
 }

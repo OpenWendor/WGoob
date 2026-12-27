@@ -1,0 +1,17 @@
+# Ported from https://github.com/Pixeltheaertist/Trieste-Port-14
+# Erida start
+
+- type: entity
+  parent: ClosetSteelBase
+  id: TP14LockerMedicalUnlocked
+  suffix: Trieste, Medical, Unlocked
+  name: medicine locker
+  description: The lock on this medicine locker is broken.
+  components:
+  - type: Appearance
+  - type: EntityStorageVisuals
+    stateBaseClosed: med
+    stateDoorOpen: med_open
+    stateDoorClosed: med_door
+
+# Erida end

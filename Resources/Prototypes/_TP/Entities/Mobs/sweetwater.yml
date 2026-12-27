@@ -1,0 +1,390 @@
+# Ported from https://github.com/Pixeltheaertist/Trieste-Port-14
+# Erida start
+
+- type: npcFaction
+  id: TP14FactionSeaHostile
+  hostile:
+  - NanoTrasen
+  - Dragon
+  - Mouse
+  - PetsNT
+  - Syndicate
+  - Xeno
+  - Zombie
+  - Revolutionary
+  - Xenoborg
+
+- type: entity
+  abstract: true
+  parent: SimpleSpaceMobBase
+  id: TP14SweetwaterCreature
+  components:
+  - type: AbyssalProtected
+  - type: WaterBlocker
+  - type: PressureImmunity
+  - type: Physics
+  - type: Sprite
+    drawdepth: Mobs
+
+- type: entity
+  parent: TP14SweetwaterCreature
+  id: TP14MobDrifter
+  name: drifter
+  description: A spindly, opportunistic predator which injects prey with a paralyzing agent before siphoning their blood.
+  suffix: Sweetwater
+  components:
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+    blackboard:
+      NavClimb: !type:Bool
+        true
+      NavSmash: !type:Bool
+        true
+  - type: NpcFactionMember
+    factions:
+    - TP14FactionSeaHostile
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 130
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      30: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2
+    baseSprintSpeed: 3.5
+  - type: MeleeChemicalInjector
+    transferAmount: 4
+    solution: melee
+  - type: Puller
+    needsHands: false
+  - type: NoSlip
+  - type: IgnoreSpiderWeb
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 50
+  - type: Speech
+    speechVerb: Arachnid
+    speechSounds: Arachnid
+    allowedEmotes: ['Click', 'Chitter']
+  - type: Vocal
+    emoteSounds: UnisexArachnid
+  - type: TypingIndicator
+    proto: spider
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    damage:
+      types:
+        Poison: -0.07
+        Blunt: -0.03
+        Slash: -0.03
+        Piercing: -0.03
+        Heat: -0.03
+        Cold: -0.03
+        Shock: -0.03
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _TP/Mobs/Aliens/drifters.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: drifter
+  - type: MeleeWeapon
+    soundHit:
+      path: /Audio/Effects/bite.ogg
+    angle: 0
+    animation: WeaponArcBite
+    damage:
+      types:
+        Piercing: 5
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: drifter
+      Dead:
+        Base: drifter_dead
+  - type: Butcherable
+    spawned:
+    - id: FoodMeatSpider
+      amount: 2
+  - type: SolutionContainerManager
+    solutions:
+      melee:
+        maxVol: 10
+  - type: SolutionRegeneration
+    solution: melee
+    generated:
+      reagents:
+      - ReagentId: Nocturine
+        Quantity: 0.28
+      - ReagentId: SpaceDrugs
+        Quantity: 0.5
+
+- type: entity
+  parent: TP14SweetwaterCreature
+  id: TP14MobFish
+  name: fish
+  description: It's a fish.
+  suffix: Sweetwater
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: fish-0
+      sprite: _TP/Mobs/Animals/fish.rsi
+  - type: Item
+    size: Tiny
+  - type: HTN
+    constantlyReplan: false
+    rootTask:
+      task: MouseCompound
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 100
+        mask:
+        - SmallMobMask
+        - HighImpassable
+        layer:
+        - SmallMobLayer
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      1: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 5
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: fish-0
+      Dead:
+        Base: splat-0
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 20
+  - type: NpcFactionMember
+    factions:
+    - Passive
+  - type: MeleeWeapon
+    soundHit:
+      path: /Audio/Effects/bite.ogg
+    angle: 0
+    animation: WeaponArcBite
+    damage:
+      types:
+        Piercing: 0
+  - type: Butcherable
+    spawned:
+    - id: FoodMeatFish
+      amount: 2
+
+- type: entity
+  parent: TP14MobFish
+  id: TP14MobFish2
+  components:
+  - type: Sprite
+    drawdepth: SmallMobs
+    sprite: _TP/Mobs/Animals/fish.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: fish-1
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: fish-1
+      Dead:
+        Base: splat-1
+
+- type: entity
+  parent: TP14MobFish
+  id: TP14MobFish3
+  components:
+  - type: Sprite
+    drawdepth: SmallMobs
+    sprite: _TP/Mobs/Animals/fish.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: fish-2
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: fish-2
+      Dead:
+        Base: splat-2
+
+- type: entity
+  parent: TP14MobFish
+  id: TP14MobFishMimic
+  name: fish
+  description: It's a fish.
+  suffix: Sweetwater
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 5
+      behaviors:
+      - !type:GibBehavior { }
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+    blackboard:
+      NavClimb: !type:Bool
+        true
+      NavSmash: !type:Bool
+        true
+  - type: NpcFactionMember
+    factions:
+    - TP14FactionSeaHostile
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 2.5
+
+- type: entity
+  parent: TP14SweetwaterCreature
+  id: TP14MobSeaBunny
+  name: sea bunny
+  description: An adorable bunny-like creature that lives in.. the sea!
+  suffix: Sweetwater
+  components:
+  - type: HTN
+    constantlyReplan: false
+    rootTask:
+      task: MouseCompound
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: ghost-role-information-sea-bunny-name
+    description: ghost-role-information-sea-bunny-description
+    rules: ghost-role-information-freeagent-rules
+    mindRoles:
+    - MindRoleGhostRoleFreeAgentHarmless
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 120
+        mask:
+        - SmallMobMask
+        - HighImpassable
+        layer:
+        - SmallMobLayer
+  - type: GhostTakeoverAvailable
+  - type: Sprite
+    sprite: _TP/Mobs/Animals/sea-bunny.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base", "movement" ]
+      state: sea-rabbit-moving
+  - type: SpriteMovement
+    movementLayers:
+      movement:
+        state: sea-rabbit-moving
+    noMovementLayers:
+      movement:
+        state: sea-rabbit-idle
+  - type: Item
+    size: Normal
+  - type: Clothing
+    quickEquip: false
+    sprite: _TP/Mobs/Animals/sea-bunny.rsi
+    equippedPrefix: 0
+    slots:
+    - HEAD
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: sea-rabbit-idle
+      Critical:
+        Base: sea-rabbit-dead
+      Dead:
+        Base: sea-rabbit-dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      40: Critical
+      60: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.5
+    baseSprintSpeed: 4
+    weightlessAcceleration: 1.5
+    weightlessFriction: 1
+    baseWeightlessModifier: 1
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: InsectBlood
+        Quantity: 20
+  - type: NpcFactionMember
+    factions:
+    - Mouse
+  - type: Butcherable
+    spawned:
+    - id: FoodMeatSlime
+      amount: 2
+
+- type: entity
+  parent: TP14MobSeaBunny
+  id: TP14MobLeafSheep
+  name: leaf sheep
+  description: Similar to sea bunnies, but have beautiful leaf-like growths on their backs.
+  suffix: Sweetwater
+  components:
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: ghost-role-information-leaf-sheep-name
+    description: ghost-role-information-leaf-sheep-description
+    rules: ghost-role-information-freeagent-rules
+    mindRoles:
+    - MindRoleGhostRoleFreeAgentHarmless
+  - type: Sprite
+    sprite: _TP/Mobs/Animals/LeafSheep/normal.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base", "movement" ]
+      state: leaf-sheep-moving
+  - type: SpriteMovement
+    movementLayers:
+      movement:
+        state: leaf-sheep-moving
+    noMovementLayers:
+      movement:
+        state: leaf-sheep-idle
+  - type: Clothing
+    quickEquip: false
+    sprite: _TP/Mobs/Animals/LeafSheep/normal.rsi
+    equippedPrefix: 0
+    slots:
+    - HEAD
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: leaf-sheep-idle
+      Critical:
+        Base: leaf-sheep-dead
+      Dead:
+        Base: leaf-sheep-dead
+
+# Erida end

@@ -1,0 +1,75 @@
+# Ported from https://github.com/Pixeltheaertist/Trieste-Port-14
+# Erida start
+
+- type: entity
+  id: TP14WaterTankEmergencyFilled
+  name: emergency water tank
+  parent: EmergencyOxygenTank
+  suffix: Trieste, Filled, Survival, Jellid
+  description: A tank designed to hold small amounts of water. It won't last long, but it works.
+  components:
+  - type: Sprite
+    sprite: _TP/Objects/Tanks/emergency_water.rsi
+  - type: Item
+    size: Small
+    sprite: _TP/Objects/Tanks/emergency_water.rsi
+  - type: GasTank
+    releasePressure: 21.3
+    air:
+      volume: 2.5
+      moles:
+        Water: 1.025689525
+      temperature: 293.15
+
+- type: entity
+  parent: ClosetWallEmergency
+  id: TP14ClosetWallEmergencyH2O
+  suffix: Trieste, Survival, Jellid
+  name: emergency water wall closet
+  description: It's full of life-saving equipment. Assuming, that is, you breathe sea water.
+  components:
+  - type: Appearance
+  - type: Sprite
+    drawdepth: WallMountedItems
+    noRot: false
+    sprite: _TP/Structures/Storage/wall_locker.rsi
+    layers:
+    - state: h2o
+      map: [ "enum.StorageVisualLayers.Base" ]
+    - state: h2o_door
+      map: [ "enum.StorageVisualLayers.Door" ]
+    - state: welded
+      visible: false
+      map: [ "enum.WeldableLayers.BaseWelded" ]
+  - type: EntityStorageVisuals
+    stateBaseClosed: h2o
+    stateDoorOpen: h2o_open
+    stateDoorClosed: h2o_door
+
+- type: entity
+  parent: TP14ClosetWallEmergencyH2O
+  id: TP14ClosetWallEmergencyH2OFilledRandom
+  suffix: Trieste, Filled, Random, Survival
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: TP14FillLockerEmergencyH2OStandard
+
+- type: entityTable
+  id: TP14FillLockerEmergencyH2OStandard
+  table: !type:AllSelector
+    children:
+    - id: ClothingMaskBreath
+    - id: ClothingOuterVestTank
+    - id: BoxMRE
+      prob: 0.1
+    - id: ToolboxEmergencyFilled
+      prob: 0.05
+    - !type:GroupSelector
+      children:
+      - id: TP14WaterTankEmergencyFilled
+        weight: 4
+      - id: TP14WaterTankFilled
+
+# Erida end

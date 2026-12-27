@@ -1,0 +1,65 @@
+# Ported from https://github.com/Pixeltheaertist/Trieste-Port-14
+# Erida start
+
+- type: entity
+  parent: GasCanisterBrokenBase
+  id: TP14WaterCanisterBroken
+  suffix: Trieste
+  name: broken water canister
+  components:
+  - type: Sprite
+    sprite: _TP/Structures/Storage/canisters.rsi
+    state: water-1
+
+- type: entity
+  parent: GasCanister
+  id: TP14EngiCanister
+  name: engineering gas canister
+  suffix: Trieste
+  description: A secure canister for gas sales by the engineering department.
+  components:
+  - type: OverrideSell
+    overrideAccount: Engineering
+  - type: Sprite
+    sprite: _TP/Structures/Storage/canisters.rsi
+    layers:
+    - state: engi
+  - type: GasCanister
+    air:
+      volume: 1500
+      temperature: 293.15
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 600
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          TP14EngiCanisterBroken:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:DumpCanisterBehavior
+
+- type: entity
+  parent: GasCanisterBrokenBase
+  id: TP14EngiCanisterBroken
+  suffix: Trieste
+  name: broken engineering canister
+  components:
+  - type: Sprite
+    sprite: _TP/Structures/Storage/canisters.rsi
+    state: engi-1
+
+# Erida end

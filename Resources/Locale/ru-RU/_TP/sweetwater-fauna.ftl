@@ -1,0 +1,24 @@
+ent-TP14SweetwaterCreature = морское существо
+ent-TP14MobDrifter = дрифтер
+    .desc = Длинноногий морской хищник. От его укуса клонит в сон.
+ent-TP14MobFish = рыба
+    .desc = Самая обыкновенная рыба.
+ent-TP14MobFish2 = { ent-TP14MobFish }
+    .desc = { ent-TP14MobFish.desc }
+ent-TP14MobFish3 = { ent-TP14MobFish }
+    .desc = { ent-TP14MobFish.desc }
+ent-TP14MobFishMimic = { ent-TP14MobFish }
+    .desc = { ent-TP14MobFish.desc }
+ent-TP14MobSeaBunny = морской заяц
+    .desc = Крошечный морской слизень с двумя пушистыми ушками.
+ent-TP14MobLeafSheep = листовая овечка
+    .desc = Морской слизень, на спине которого словно растут маленькие листья.
+ent-TP14SpawnMobDrifter = спавнер дрифтера
+ent-TP14FishTimedSpawner = периодический спавнер рыб
+ent-TP14SpawnMobSeaBunny = спавнер морского зайца
+ent-TP14SpawnMobLeafSheep = спавнер листовой овечки
+
+ghost-role-information-sea-bunny-name = Морской заяц
+ghost-role-information-sea-bunny-description = Вы крошечный морской слизень. Исследуйте дно и остерегайтесь хищников.
+ghost-role-information-leaf-sheep-name = Листовая овечка
+ghost-role-information-leaf-sheep-description = Вы морской слизень с зелёными листочками на спине. Среди водорослей вас трудно заметить.

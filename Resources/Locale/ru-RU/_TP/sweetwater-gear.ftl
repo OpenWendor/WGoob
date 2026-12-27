@@ -1,0 +1,12 @@
+ent-TP14ClothingHeadHelmetHardsuitBasic = шлем водолазного скафандра
+    .desc = Простой герметичный шлем для подводных работ.
+ent-TP14ClothingOuterHardsuitBasic = водолазный скафандр
+    .desc = Базовая модель для подводных работ. На большой глубине понадобится более прочный скафандр.
+ent-TP14EntClothesGreenWinterBoots = зелёные зимние ботинки
+    .desc = { ent-ClothingShoesBootsWinter.desc }
+ent-TP14EntClothesPurpleWinterBoots = фиолетовые зимние ботинки
+    .desc = { ent-ClothingShoesBootsWinter.desc }
+ent-TP14WaterTankFilled = баллон с морской водой
+    .desc = Прочный баллон для хранения морской воды.
+ent-TP14LockerMedicalUnlocked = медицинский шкаф
+    .desc = Замок сломан. Шкаф больше не запирается.

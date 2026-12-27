@@ -1,0 +1,72 @@
+# Ported from https://github.com/Pixeltheaertist/Trieste-Port-14
+# Erida start
+
+- type: entity
+  name: drifter spawner
+  id: TP14SpawnMobDrifter
+  parent: MarkerBase
+  suffix: Trieste, Spawner, Drifter, Sea
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _TP/Mobs/Aliens/drifters.rsi
+      state: drifter
+  - type: ConditionalSpawner
+    prototypes:
+    - TP14MobDrifter
+
+- type: entity
+  name: fish timed spawner
+  id: TP14FishTimedSpawner
+  parent: MarkerBase
+  suffix: Fish, Mimic, Trieste
+  components:
+  - type: Sprite
+    layers:
+    - state: blue
+    - sprite: _TP/Mobs/Animals/fish.rsi
+      state: icon-0
+    - state: timed
+  - type: TimedSpawner
+    prototypes:
+    - TP14MobFish
+    - TP14MobFish2
+    - TP14MobFish3
+    - TP14MobFishMimic
+    chance: 0.5
+    intervalSeconds: 540
+    minimumEntitiesSpawned: 1
+    maximumEntitiesSpawned: 3
+
+- type: entity
+  parent: MarkerBase
+  id: TP14SpawnMobSeaBunny
+  suffix: Trieste, Spawner, Sea
+  name: sea bunny spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _TP/Mobs/Animals/sea-bunny.rsi
+      state: sea-rabbit-idle
+  - type: ConditionalSpawner
+    prototypes:
+    - TP14MobSeaBunny
+
+- type: entity
+  parent: MarkerBase
+  id: TP14SpawnMobLeafSheep
+  suffix: Trieste, Spawner, Sea
+  name: leaf sheep spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _TP/Mobs/Animals/LeafSheep/normal.rsi
+      state: leaf-sheep-idle
+  - type: ConditionalSpawner
+    prototypes:
+    - TP14MobLeafSheep
+
+# Erida end

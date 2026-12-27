@@ -1,0 +1,121 @@
+# Ported from https://github.com/Pixeltheaertist/Trieste-Port-14
+# Erida start
+
+- type: Tag
+  id: TP14TagPiezoShard
+
+- type: entity
+  id: TP14MyFriends
+  parent: BaseItem
+  suffix: Trieste, Easter-Egg
+  name: an old polaroid
+  description: It's an extremely old polaroid of three young humans on earth. A note written on the back reads "Da Craka."
+  components:
+  - type: Sprite
+    sprite: _TP/Objects/Decoration/polaroid.rsi
+    layers:
+      - state: icon
+  - type: Item
+    size: Small
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: BaseItem
+  id: TP14PiezoCrystalShard
+  suffix: Trieste
+  name: piezo crystal shard
+  description: A small piece of a shattered piezo crystal.
+  components:
+  - type: Utensil
+    types:
+    - Knife
+  - type: Sprite
+    layers:
+      - sprite: _TP/Objects/Materials/Shards/piezoshard.rsi
+        state: icon
+  - type: MeleeWeapon
+    wideAnimationRotation: -22.5
+    attackRate: 1.5
+    damage:
+      types:
+        Slash: 5
+  - type: StaticPrice
+    price: 800
+  - type: Electrified
+    shockDamage: 1
+    shockTime: 2.5
+    requirePower: false
+  - type: Battery
+    maxCharge: 280
+    startingCharge: 0
+  - type: BatterySelfRecharger
+    autoRechargeRate: 1
+  - type: Tag
+    tags:
+    - TP14TagPiezoShard
+
+- type: entity
+  id: TP14PiezoCrystal
+  parent: BaseStructure
+  suffix: Trieste, Sea
+  name: piezo crystal
+  description: An electrically charged crystal capable of releasing occasional bursts of localized static which can be used for electricity.
+  components:
+  - type: Sprite
+    sprite: _TP/Objects/Piezo.rsi
+    state: icon
+  - type: Physics
+    bodyType: Static
+  - type: LightningArcShooter
+    arcDepth: 3
+    maxLightningArc: 4
+    shootMinInterval: 5
+    shootMaxInterval: 10
+    shootRange: 5
+    lightningPrototype: Lightning
+  - type: Electrified
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.45
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+        - BulletImpassable
+        - Opaque
+  - type: PointLight
+    radius: 4
+    energy: 3
+    color: "#8cd4cf"
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Glass
+  - type: EmpOnTrigger
+    range: 1
+    energyConsumption: 600
+    disableDuration: 5
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:TriggerBehavior
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          TP14PiezoCrystalShard:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# Erida end

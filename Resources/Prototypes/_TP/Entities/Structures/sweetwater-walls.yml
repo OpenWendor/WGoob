@@ -1,0 +1,103 @@
+# Ported from https://github.com/Pixeltheaertist/Trieste-Port-14
+# Erida start
+
+- type: damageModifierSet
+  id: TP14Rock
+  coefficients:
+    Structural: 3
+  flatReductions:
+    Blunt: 6
+    Slash: 6
+    Piercing: 6
+    Heat: 10
+    Cold: 10
+    Shock: 10
+    Caustic: 10
+
+- type: entity
+  parent: BaseWall
+  id: TP14WallConcrete
+  name: concrete wall
+  components:
+  - type: Sprite
+    sprite: _TP/Structures/Walls/cobblebrick.rsi
+  - type: Icon
+    sprite: _TP/Structures/Walls/cobblebrick.rsi
+  - type: IconSmooth
+    key: cobblebricks
+    base: cobblebrick
+  - type: RCDDeconstructable
+    cost: 6
+    delay: 8
+    fx: EffectRCDDeconstruct8
+  - type: Damageable
+    damageModifierSet: TP14Rock
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/break_stone.ogg
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+
+- type: entity
+  parent: BaseWall
+  id: TP14WallMarbleIndestructible
+  name: marble wall
+  suffix: Indestructible
+  components:
+  - type: Sprite
+    sprite: _TP/Structures/Walls/marble.rsi
+  - type: Icon
+    sprite: _TP/Structures/Walls/marble.rsi
+  - type: IconSmooth
+    key: walls-marble
+    base: wall
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        mask: [ FullTileMask ]
+        layer: [ WallLayer ]
+        density: 4000
+  - type: RadiationBlocker
+    resistance: 5
+
+- type: entity
+  parent: TP14WallMarbleIndestructible
+  id: TP14WallMarble
+  suffix: ""
+  components:
+  - type: Damageable
+    damageModifierSet: TP14Rock
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 350
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+          params:
+            volume: -4
+      - !type:SpawnEntitiesBehavior
+        offset: 0
+        spawn:
+          Girder:
+            min: 1
+            max: 1
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetPlasteel1:
+            min: 0
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 150
+
+# Erida end

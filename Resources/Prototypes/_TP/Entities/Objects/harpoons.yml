@@ -1,0 +1,115 @@
+# Ported from https://github.com/Pixeltheaertist/Trieste-Port-14
+# Erida start
+
+- type: Tag
+  id: TP14HarpoonAmmo
+
+- type: entity
+  parent: [BaseArrow, BaseMinorContraband]
+  id: TP14Harpoon
+  name: harpoon
+  description: Pointy end into target!
+  suffix: Sweetwater
+  components:
+  - type: Sprite
+    sprite: _TP/Objects/Weapons/Guns/Projectiles/harpoons.rsi
+    layers:
+    - state: tail
+      color: darkgray
+    - state: rod
+      color: darkgray
+    - state: tip
+      color: darkgray
+    - state: solution1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 35
+  - type: MeleeWeapon
+    wideAnimationRotation: 0
+    damage:
+      types:
+        Piercing: 7
+    angle: 0
+    animation: WeaponArcThrust
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 9
+  - type: IncreaseDamageOnWield
+    damage:
+      types:
+        Piercing: 2
+  - type: DamageOnLand
+    damage:
+      types:
+        Blunt: 5
+  - type: Item
+    size: Normal
+  - type: Tag
+    tags: [ TP14HarpoonAmmo ]
+
+- type: entity
+  parent: BaseBow
+  id: TP14HarpoonGun
+  name: harpoon gun
+  suffix: Sweetwater
+  components:
+  - type: Sprite
+    sprite: _TP/Objects/Weapons/Guns/HarpoonGun/harpoongun.rsi
+    layers:
+    - state: unwielded
+      map: [ base ]
+    - state: unwielded-arrow
+      map: [ arrow ]
+      visible: false
+  - type: Appearance
+  - type: ItemMapper
+    spriteLayers:
+    - arrow
+    mapLayers:
+      arrow:
+        whitelist:
+          tags:
+          - TP14HarpoonAmmo
+  - type: GenericVisualizer
+    visuals:
+      enum.WieldableVisuals.Wielded:
+        arrow:
+          True: { state: wielded-arrow }
+          False: { state: unwielded-arrow }
+        base:
+          True: { state: wielded }
+          False: { state: unwielded }
+  - type: ItemSlots
+    slots:
+      projectiles:
+        name: Projectiles
+        startingItem: null
+        insertSound: /Audio/Weapons/Guns/Misc/arrow_nock.ogg
+        whitelist:
+          tags:
+          - TP14HarpoonAmmo
+
+- type: entity
+  parent: GunSafe
+  name: harpoon safe
+  id: TP14GunSafeHarpoon
+  suffix: Expeditionary, Trieste
+  components:
+  - type: AccessReader
+    access: [["Salvage"]]
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: TP14HarpoonGun
+          amount: 4
+        - id: TP14Harpoon
+          amount: 12
+
+# Erida end
