@@ -1,0 +1,45 @@
+# Ported from https://github.com/Pixeltheaertist/Trieste-Port-14
+# Erida start
+
+- type: Tag
+  id: TP14SeaWreck
+
+- type: entity
+  id: TP14SeaWreckRoomMarker
+  parent: BaseRoomMarker
+  name: sunken wreck marker
+  suffix: Sweetwater, 5x5
+  components:
+  - type: RoomFill
+    roomWhitelist:
+      tags: [ TP14SeaWreck ]
+
+- type: dungeonRoom
+  id: TP14Wreck5x5a
+  size: 5,5
+  atlas: /Maps/_TP/Dungeon/seawreck.yml
+  offset: 0,18
+  tags: [ TP14SeaWreck ]
+
+- type: dungeonRoom
+  id: TP14Wreck5x5c
+  size: 5,5
+  atlas: /Maps/_TP/Dungeon/seawreck.yml
+  offset: 12,18
+  tags: [ TP14SeaWreck ]
+
+- type: dungeonRoom
+  id: TP14Wreck5x5d
+  size: 5,5
+  atlas: /Maps/_TP/Dungeon/seawreck.yml
+  offset: 18,18
+  tags: [ TP14SeaWreck ]
+
+- type: dungeonRoom
+  id: TP14Wreck5x5e
+  size: 5,5
+  atlas: /Maps/_TP/Dungeon/seawreck.yml
+  offset: 24,18
+  tags: [ TP14SeaWreck ]
+
+# Erida end
