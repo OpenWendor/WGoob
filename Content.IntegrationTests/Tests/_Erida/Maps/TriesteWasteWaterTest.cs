@@ -152,7 +152,7 @@ public sealed class TriesteWasteWaterTest
     }
 
     [Test]
-    public async Task TriesteLinksToWasteWater()
+    public async Task TriesteLinksToBothLayers()
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings
         {
@@ -170,7 +170,12 @@ public sealed class TriesteWasteWaterTest
         await server.WaitAssertion(() =>
         {
             var em = server.EntMan;
-            var grid = em.AllComponentsList<TriesteWaterComponent>().Single().Uid;
+            var layers = em.AllComponentsList<TriesteWaterComponent>();
+            var ocean = layers.Single(e => e.Component.AtmosphericMode).Uid;
+            var oceanMap = server.Transform(ocean).MapUid!.Value;
+            Assert.That(em.GetComponent<MetaDataComponent>(oceanMap).EntityName, Is.EqualTo("Sweetwater"));
+
+            var grid = layers.Single(e => !e.Component.AtmosphericMode).Uid;
             var map = server.Transform(grid).MapUid!.Value;
             var destination = em.GetComponent<TriesteComponent>(map).Destination;
             Assert.That(destination, Is.Not.Null);

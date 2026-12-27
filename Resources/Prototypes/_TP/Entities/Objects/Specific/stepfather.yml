@@ -1,0 +1,41 @@
+# Ported from https://github.com/Pixeltheaertist/Trieste-Port-14
+# Erida start
+
+- type: entity
+  id: TP14MechStepfather
+  parent: MechRipley
+  name: Rotund Stepfather
+  description: A sealed expedition mech equipped for underwater salvage.
+  components:
+  - type: Sprite
+    sprite: _TP/Expeditionary/Mech/rotund.rsi
+    layers:
+    - map: [ "enum.MechVisualLayers.Base" ]
+      state: stepfather
+  - type: Mech
+    baseState: stepfather
+    openState: stepfather-open
+    brokenState: stepfather-open
+    airtight: true
+    startingEquipment:
+    - MechEquipmentGrabber
+    - WeaponMechMeleeDrill
+    mechToPilotDamageMultiplier: 0.3
+  - type: MechAir
+    air:
+      volume: 1500
+      moles:
+        Oxygen: 101.21
+        Nitrogen: 101.79
+      temperature: 293.15
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 15
+        Structural: 10
+  - type: ContainerFill
+    containers:
+      mech-battery-slot:
+      - PowerCellHyper
+
+# Erida end

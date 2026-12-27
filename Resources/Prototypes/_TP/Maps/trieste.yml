@@ -11,6 +11,7 @@
         mapNameTemplate: "Триест"
       - type: MultiMapManager
         maps:
+          "Sweetwater": TP14GameMapSweetwater
           "Waste Water": TP14GameMapWasteWater
       - type: StationJobs
         availableJobs:
