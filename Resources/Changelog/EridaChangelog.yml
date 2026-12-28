@@ -2764,3 +2764,69 @@ Entries:
   url: https://github.com/dead-space-server/EridaGoob/pull/145
   avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
   title: Rero
+- author: Lytheriia
+  changes:
+    - type: Add
+      message: Редактор тела и половых органов в настройке персонажа
+    - type: Add
+      message: Замена конечностей на протезы в редакторе персонажа
+    - type: Add
+      message: Подгонка одежды под выбранные параметры тела
+  id: 200
+  time: '2026-12-27T04:00:45.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/147
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: '[Add] Body settings'
+- author: rOmannn299
+  changes:
+    - type: Add
+      message: Добавлены ДормоМат и НижнеМат (Aspid, Federation Box и WonderDelta)
+    - type: Add
+      message: На картах Aspid и Federation Box в дормы возвращены бумажные стены
+    - type: Fix
+      message: На карте Shoukou удалены решётки, мешавшие стыковке шаттла снабжения
+    - type: Fix
+      message: >-
+        На карте WonderDelta экраны шаттла прибытия в отбытии заменены на экраны
+        отбытия
+  id: 201
+  time: '2026-12-27T04:24:28.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/148
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: Minor remap
+- author: Lytheriia
+  changes:
+    - type: Tweak
+      message: Апстрим
+  id: 202
+  time: '2026-12-27T04:25:42.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/146
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: Upstream
+- author: Lytheriia
+  changes:
+    - type: Fix
+      message: Исправлен спрайт хвостов аркан
+  id: 203
+  time: '2026-12-27T05:02:11.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/149
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: '[Fix] Demon tails'
+- author: Lytheriia
+  changes:
+    - type: Tweak
+      message: Со всех карт удалены плакаты с призывом вступить в ЭС
+  id: 204
+  time: '2026-12-27T22:59:34.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/150
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: '[Tweak] Removed deathsquad posters'
+- author: Lytheriia
+  changes:
+    - type: Fix
+      message: 'Хим узлам артефакта вновь достаточно 5ти унций вещества '
+  id: 205
+  time: '2026-12-28T05:15:27.0000000+00:00'
+  url: https://github.com/dead-space-server/EridaGoob/pull/151
+  avatar_url: https://avatars.githubusercontent.com/u/289052288?v=4
+  title: '[Fix] Splash reaction order'
