@@ -1,0 +1,88 @@
+- type: gameMap
+  id: EridaTriest
+  mapName: Erida Triest
+  mapPath: /Maps/_Erida/Triest/EridaTriest.yml
+  minPlayers: 0
+  stations:
+    Trieste:
+      stationProto: StandardStationArena
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: "РўСЂРёРµСЃС‚"
+      - type: MultiMapManager
+        maps:
+          "Sweetwater": EridaTriestSweetwater
+          "Waste Water": EridaTriestWasteWater
+      - type: StationJobs
+        availableJobs:
+          Captain: [ 1, 1 ]
+          HeadOfPersonnel: [ 1, 1 ]
+          ChiefEngineer: [ 1, 1 ]
+          ChiefMedicalOfficer: [ 1, 1 ]
+          HeadOfSecurity: [ 1, 1 ]
+          Quartermaster: [ 1, 1 ]
+          ResearchDirector: [ 1, 1 ]
+          Botanist: [ 2, 2 ]
+          Reporter: [ 1, 1 ]
+          Chemist: [ 2, 2 ]
+          MedicalDoctor: [ 3, 3 ]
+          MedicalIntern: [ 2, 2 ]
+          Paramedic: [ 1, 1 ]
+          Psychologist: [ 1, 1 ]
+          Warden: [ 1, 1 ]
+          SecurityOfficer: [ 4, 4 ]
+          SecurityCadet: [ 3, 3 ]
+          Lawyer: [ 1, 1 ]
+          Detective: [ 1, 1 ]
+          CargoTechnician: [ 2, 3 ]
+          Passenger: [ -1, -1 ]
+
+- type: gameMap
+  id: EridaTriestSweetwater
+  mapName: Sweetwater
+  mapPath: /Maps/_Erida/Triest/sweetwater.yml
+  minPlayers: 0
+  stations:
+    Sweetwater:
+      stationProto: StandardStationArena
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: "Sweetwater"
+        - type: StationJobs
+          availableJobs:
+            # Service
+            Janitor: [ 2, 2 ]
+            Chef: [ 1, 1 ]
+            Bartender: [ 1, 1 ]
+            ServiceWorker: [ 2, 2 ]
+            # Engineering
+            AtmosphericTechnician: [ 2, 2 ]
+            StationEngineer: [ 4, 4 ]
+            TechnicalAssistant: [ 2, 3 ]
+            # Cargo
+            CargoTechnician: [ 2, 2 ]
+            ShaftMiner: [ 2, 2 ]
+            SalvageSpecialist: [ 1, 1 ]
+            # Civilian
+            Passenger: [ -1, -1 ]
+            Librarian: [ 1, 1 ]
+            Musician: [ 1, 1 ]
+            Clown: [ 1, 1 ]
+            Mime: [ 1, 1 ]
+            # Science
+            Scientist: [ 4, 4 ]
+            ResearchAssistant: [ 1, 2 ]
+            # Silicon
+            Borg: [ 2, 2 ]
+
+- type: gameMap
+  id: EridaTriestWasteWater
+  mapName: Waste Water
+  mapPath: /Maps/_Erida/Triest/waste-water.yml
+  minPlayers: 0
+  stations:
+    WasteWater:
+      stationProto: TP14WasteWaterStation
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: "Waste Water"

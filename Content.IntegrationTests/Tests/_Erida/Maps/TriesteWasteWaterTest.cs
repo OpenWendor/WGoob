@@ -166,7 +166,7 @@ public sealed class TriesteWasteWaterTest
         });
         var server = pair.Server;
         var ticker = server.System<GameTicker>();
-        server.CfgMan.SetCVar(CCVars.GameMap, "TP14GameMapTrieste");
+        server.CfgMan.SetCVar(CCVars.GameMap, "EridaTriest");
         ticker.ToggleReadyAll(true);
         await server.WaitPost(() => ticker.StartRound());
         await pair.RunTicksSync(10);

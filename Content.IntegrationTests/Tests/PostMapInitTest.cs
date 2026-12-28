@@ -155,6 +155,9 @@ namespace Content.IntegrationTests.Tests
             "EridaShoukou",
             "EridaTortuga",
             "EridaTrain",
+            "EridaTriest",
+            "EridaTriestSweetwater",
+            "EridaTriestWasteWater",
             "Europa",         // Not in pool.
             "Exo",          // okay fine fuck it.
             "FlandHighPop",
