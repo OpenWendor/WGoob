@@ -82783,6 +82783,9 @@ entities:
   entities:
   - uid: 13396
     components:
+    - type: ContainerFill
+      containers:
+        entity_storage: [TP14ResonanceDelaminator]
     - type: Transform
       parent: 2
       pos: 41.5,18.5

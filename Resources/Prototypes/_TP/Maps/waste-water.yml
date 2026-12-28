@@ -5,7 +5,15 @@
   minPlayers: 0
   stations:
     WasteWater:
-      stationProto: StandardStationArena
+      stationProto: TP14WasteWaterStation
       components:
       - type: StationNameSetup
         mapNameTemplate: "Waste Water"
+
+- type: entity
+  id: TP14WasteWaterStation
+  name: Waste Water
+  parent: [ BaseStation, BaseStationRecords, BaseStationNanotrasen ]
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform

@@ -17,6 +17,9 @@
     openState: stepfather-open
     brokenState: stepfather-open
     airtight: true
+    breakOnEmag: false
+    pilotWhitelist:
+      components: [ StepfatherPilot ]
     startingEquipment:
     - MechEquipmentGrabber
     - WeaponMechMeleeDrill
@@ -37,5 +40,71 @@
     containers:
       mech-battery-slot:
       - PowerCellHyper
+  - type: Stepfather
+  - type: GhostRole
+    name: tp-stepfather-role
+    description: tp-stepfather-description
+    rules: tp-stepfather-rules
+    mindRoles: [ MindRoleGhostRoleSilicon ]
+    allowMovement: true
+    raffle:
+      settings: default
+  - type: GhostTakeoverAvailable
+  - type: MindContainer
+  - type: MindExaminable
+  - type: Eye
+  - type: ContentEye
+  - type: Input
+    context: human
+  - type: Actions
+  - type: Alerts
+  - type: CombatMode
+  - type: ComplexInteraction
+  - type: Hands
+    showInHands: false
+    hands:
+      hand_right:
+        location: Right
+      hand_left:
+        location: Left
+    sortedHands: [ hand_right, hand_left ]
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: SyndieBorg
+  - type: SiliconLawProvider
+    laws: TP14StepfatherLaws
+  - type: SiliconLawBound
+  - type: EmagSiliconLaw
+  - type: ActionGrant
+    actions: [ ActionViewLaws ]
+  - type: UserInterface
+    interfaces:
+      enum.SiliconLawsUiKey.Key:
+        type: SiliconLawBoundUserInterface
+        requireInputValidation: false
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.25
+    baseSprintSpeed: 3.6
+
+- type: siliconLawset
+  id: TP14StepfatherLaws
+  name: tp-stepfather-laws
+  laws: [ TP14ProtectPilot, TP14FollowOrders, TP14StayTogether ]
+  obeysTo: tp-stepfather-pilot
+
+- type: siliconLaw
+  id: TP14ProtectPilot
+  order: 1
+  lawString: tp-stepfather-protect
+
+- type: siliconLaw
+  id: TP14FollowOrders
+  order: 2
+  lawString: tp-stepfather-obey
+
+- type: siliconLaw
+  id: TP14StayTogether
+  order: 3
+  lawString: tp-stepfather-stay
 
 # Erida end

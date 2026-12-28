@@ -5,6 +5,8 @@ using Content.Server._TP.Falling;
 using Content.Server._TP.Ladder;
 using Content.Server._TP.WaterInteractions;
 using Content.Server.GameTicking;
+using Content.Server.Station.Components;
+using Content.Server.Station.Systems;
 using Content.Shared.Access.Systems;
 using Content.Shared.CCVar;
 using Content.Shared.Chemistry.EntitySystems;
@@ -13,6 +15,7 @@ using Content.Shared.Decals;
 using Content.Shared.Light.Components;
 using Content.Shared.Maps;
 using Content.Shared.Verbs;
+using Robust.Shared.Containers;
 using Robust.Shared.EntitySerialization;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
@@ -175,11 +178,23 @@ public sealed class TriesteWasteWaterTest
             var oceanMap = server.Transform(ocean).MapUid!.Value;
             Assert.That(em.GetComponent<MetaDataComponent>(oceanMap).EntityName, Is.EqualTo("Sweetwater"));
 
+            var stations = em.System<StationSystem>();
+            var locker = em.AllComponentsList<MetaDataComponent>().Single(e =>
+                e.Component.EntityPrototype?.ID == "LockerResearchDirectorFilled" &&
+                server.Transform(e.Uid).MapUid == oceanMap);
+            var items = em.System<SharedContainerSystem>().GetContainer(locker.Uid, "entity_storage").ContainedEntities;
+            Assert.That(items.Count(item => em.GetComponent<MetaDataComponent>(item).EntityPrototype?.ID ==
+                "TP14ResonanceDelaminator"), Is.EqualTo(1));
+            Assert.That(items.Count, Is.GreaterThan(1));
+
             var grid = layers.Single(e => !e.Component.AtmosphericMode).Uid;
             var map = server.Transform(grid).MapUid!.Value;
             var destination = em.GetComponent<TriesteComponent>(map).Destination;
             Assert.That(destination, Is.Not.Null);
             var lower = server.Transform(destination!.Value).MapUid!.Value;
+            var waterStation = stations.GetOwningStation(destination.Value);
+            Assert.That(waterStation, Is.Not.Null);
+            Assert.That(em.HasComponent<StationSpawningComponent>(waterStation!.Value), Is.False);
             Assert.That(em.GetComponent<MetaDataComponent>(lower).EntityName, Is.EqualTo("Waste Water"));
         });
         await pair.CleanReturnAsync();

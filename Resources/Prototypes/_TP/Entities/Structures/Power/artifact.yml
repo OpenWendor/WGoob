@@ -55,9 +55,26 @@
   - type: SingularityDistortion
     falloffPower: 2
     intensity: -250
+  - type: ResonanceInterlock
   - type: ItemSlots
+    slots:
+      Resonance:
+        name: tp-artifact-slot
+        whitelist:
+          tags: [ TP14ResonanceDelaminator ]
+        insertSound:
+          path: /Audio/Machines/terminal_insert_disc.ogg
+        ejectSound:
+          path: /Audio/Machines/terminal_insert_disc.ogg
+  - type: ActivatableUI
+    key: enum.NukeUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.NukeUiKey.Key:
+        type: NukeBoundUserInterface
   - type: ContainerContainer
     containers:
+      Resonance: !type:ContainerSlot
       Nuke: !type:ContainerSlot
   - type: Anchorable
     flags:
@@ -68,6 +85,7 @@
     intensitySlope: 5
     totalIntensity: 5000000
     diskSlot:
+      locked: true
       name: nuke-slot-component-slot-name-disk
       insertSound:
         path: /Audio/Machines/terminal_insert_disc.ogg
@@ -79,5 +97,23 @@
     alertLevelOnActivate: delta
     alertLevelOnDeactivate: green
     alertLevelOnOverride: omicron
+
+- type: Tag
+  id: TP14ResonanceDelaminator
+
+- type: entity
+  parent: [ BaseItem, BaseMajorContraband ]
+  id: TP14ResonanceDelaminator
+  name: resonance delaminator
+  description: An experimental device that unlocks the Artifact's authentication disk slot.
+  components:
+  - type: Sprite
+    sprite: _Erida/Objects/Misc/nukedisk.rsi
+    state: icon
+  - type: Tag
+    tags: [ TP14ResonanceDelaminator ]
+  - type: Item
+    size: Ginormous
+  - type: MultiHandedItem
 
 # Erida end

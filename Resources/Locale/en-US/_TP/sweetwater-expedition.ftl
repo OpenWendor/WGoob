@@ -1,0 +1,11 @@
+tp-artifact-slot = Resonance delaminator
+tp-stepfather-role = Stepfather onboard AI
+tp-stepfather-description = Operate the expedition mech, handle cargo and protect your pilot underwater.
+tp-stepfather-rules = Follow your protocols. Yield control when the pilot boards. You remember nothing from your previous life or your time as a ghost.
+tp-stepfather-laws = Stepfather protocols
+tp-stepfather-pilot = pilot
+tp-stepfather-protect = Protect your pilot.
+tp-stepfather-obey = Follow your pilot's orders.
+tp-stepfather-stay = Stay with your pilot.
+tp-stepfather-assign = Grant pilot access
+tp-stepfather-revoke = Revoke pilot access

@@ -1,4 +1,19 @@
-ent-TP14MechStepfather = Ротунд «Отчим»
+ent-TP14MechStepfather = экспедиционный мех Rotund Stepfather
     .desc = Герметичный экспедиционный мех с буром и гидравлическим захватом.
 ent-TP14TheArtifact = Артефакт
     .desc = Древняя установка в центре Свитуотера. По корпусу бегут электрические разряды.
+
+ent-TP14ResonanceDelaminator = резонансный расслоитель
+    .desc = Экспериментальное устройство NanoTrasen. Разблокирует разъём для диска ядерной аутентификации на Артефакте.
+tp-artifact-slot = Резонансный расслоитель
+tp-stepfather-role = Бортовой ИИ меха Stepfather
+tp-stepfather-description = Управляйте экспедиционным мехом, помогайте пилоту с грузами и прикрывайте его под водой.
+tp-stepfather-rules = Соблюдайте протоколы. Передайте управление пилоту, когда он займёт место в кабине. Вы не помните прошлую жизнь и всё, что видели призраком.
+tp-stepfather-laws = Протоколы меха Stepfather
+tp-stepfather-pilot = пилот
+tp-stepfather-protect = Защищайте пилота.
+tp-stepfather-obey = Выполняйте приказы пилота.
+tp-stepfather-stay = Оставайтесь рядом с пилотом.
+tp-stepfather-assign = Разрешить пилотирование
+tp-stepfather-revoke = Отозвать допуск к пилотированию
+ent-TP14WasteWaterStation = Waste Water
