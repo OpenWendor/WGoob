@@ -32,7 +32,8 @@ public sealed class TriesteSweetwaterAtmosTest
         var proto = server.ProtoMan;
         await server.WaitAssertion(() =>
         {
-            Assert.That(proto.HasIndex<GasPrototype>("Water"), Is.True);
+            var gas = proto.Index<GasPrototype>("Water");
+            Assert.That(gas.GasMolesVisibleMax, Is.InRange(150f, 727.5f));
             Assert.That(Enum.TryParse<Gas>("Water", out var water), Is.True);
             Assert.That((int) water, Is.EqualTo(Atmospherics.TotalNumberOfGases - 1));
         });

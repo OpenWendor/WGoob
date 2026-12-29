@@ -10,3 +10,11 @@
     slowness: 0.98
     scrolling: "-0.04, 0.015"
   layersLQUseHQ: true
+
+- type: parallax
+  id: Sea
+  layers:
+  - texture: !type:ImageParallaxTextureSource
+      path: "/Textures/_TP/Parallaxes/ripples.png"
+    slowness: 0.98
+  layersLQUseHQ: true

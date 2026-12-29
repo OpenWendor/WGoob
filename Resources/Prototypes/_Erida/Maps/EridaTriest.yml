@@ -8,7 +8,7 @@
       stationProto: StandardStationArena
       components:
       - type: StationNameSetup
-        mapNameTemplate: "РўСЂРёРµСЃС‚"
+        mapNameTemplate: "Триест"
       - type: MultiMapManager
         maps:
           "Sweetwater": EridaTriestSweetwater

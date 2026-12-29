@@ -4,10 +4,12 @@ using System.Linq;
 using Content.Server._TP.Falling;
 using Content.Server._TP.Ladder;
 using Content.Server._TP.WaterInteractions;
+using Content.Server.Atmos.Monitor.Components;
 using Content.Server.GameTicking;
 using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
 using Content.Shared.Access.Systems;
+using Content.Shared.Atmos;
 using Content.Shared.CCVar;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reaction;
@@ -173,6 +175,13 @@ public sealed class TriesteWasteWaterTest
         await server.WaitAssertion(() =>
         {
             var em = server.EntMan;
+            var monitors = em.AllComponentsList<AtmosMonitorComponent>()
+                .Where(e => e.Component.GasThresholdPrototypes != null)
+                .ToArray();
+            Assert.That(monitors, Is.Not.Empty);
+            foreach (var (_, monitor) in monitors)
+                Assert.That(monitor.GasThresholds, Does.ContainKey(Gas.Water));
+
             var layers = em.AllComponentsList<TriesteWaterComponent>();
             var ocean = layers.Single(e => e.Component.AtmosphericMode).Uid;
             var oceanMap = server.Transform(ocean).MapUid!.Value;

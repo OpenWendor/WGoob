@@ -485,9 +485,9 @@ public sealed class AtmosMonitorSystem : EntitySystem
     {
         SetThreshold(uid, AtmosMonitorThresholdType.Temperature, allThresholdData.TemperatureThreshold);
         SetThreshold(uid, AtmosMonitorThresholdType.Pressure, allThresholdData.PressureThreshold);
-        foreach (var gas in Enum.GetValues<Gas>())
+        foreach (var (gas, threshold) in allThresholdData.GasThresholds)
         {
-            SetThreshold(uid, AtmosMonitorThresholdType.Gas, allThresholdData.GasThresholds[gas], gas);
+            SetThreshold(uid, AtmosMonitorThresholdType.Gas, threshold, gas);
         }
     }
 }

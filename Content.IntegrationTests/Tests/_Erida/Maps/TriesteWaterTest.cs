@@ -43,7 +43,12 @@ public sealed class TriesteWaterTest
             Assert.That(water.MolesAt(Vector2i.Zero), Is.EqualTo(900f));
 
             airtight.SetAirblocked((door, seal), false);
-            system.Update(1f);
+            system.Update(0.2f);
+            Assert.That(water.MolesAt(middle), Is.GreaterThan(0f));
+            Assert.That(water.MolesAt(end), Is.Zero);
+            Assert.That(water.MolesAt(Vector2i.Zero) + water.MolesAt(middle), Is.EqualTo(900f).Within(0.01f));
+
+            system.Update(15f);
             foreach (var tile in new[] { Vector2i.Zero, middle, end })
                 Assert.That(water.MolesAt(tile), Is.EqualTo(300f).Within(0.01f));
 
@@ -53,7 +58,7 @@ public sealed class TriesteWaterTest
             system.Update(0.25f);
             Assert.That(water.MolesAt(end), Is.EqualTo(300f).Within(0.01f));
             airtight.SetAirblocked((door, seal), false);
-            system.Update(2f);
+            system.Update(40f);
             Assert.That(water.MolesAt(Vector2i.Zero), Is.EqualTo(1200f));
             Assert.That(water.MolesAt(end), Is.EqualTo(1200f).Within(0.1f));
             Assert.That(em.HasComponent<TriesteWaterComponent>(dry.Grid.Owner), Is.False);

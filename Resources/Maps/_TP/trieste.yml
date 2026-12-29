@@ -47477,17 +47477,17 @@ entities:
                                     ║░░░░░░░█░░░█░░░█░░░║
                                     ║░░░░████░░░█████░░░║
                                     ╚═══════════════════╝[/color]
-                                       [head=3]From the office of the[/head]
+                                       [head=3]Служебное сообщение[/head]
 
                                                 [head=1][color=orange]SOLGOV[/color][/head]
-                                   [head=2][color=orange]Department Planner[/color][/head]
+                                   [head=2][color=orange]Отдел планирования[/color][/head]
 
         ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
 
-        Coming soon to a botany department near you; [color=green]Aquaponics![/color]
+        Скоро в отделе ботаники появится [color=green]установка для аквапоники[/color]!
 
 
-        Please be patient while we discover the technology needed for the growth and breeding of fish, crustaceans, coral, and other aquatic life native to Earth and Trieste!
+        Мы разрабатываем технологию разведения рыб, ракообразных, кораллов и других обитателей вод Земли и Триеста.
   - uid: 4002
     components:
     - type: MetaData
@@ -47645,17 +47645,17 @@ entities:
                                     ║░░░░░░░█░░░█░░░█░░░║
                                     ║░░░░████░░░█████░░░║
                                     ╚═══════════════════╝[/color]
-                                       [head=3]From the office of the[/head]
+                                       [head=3]Служебное сообщение[/head]
 
                                                 [head=1][color=orange]SOLGOV[/color][/head]
-                                   [head=2][color=orange]Department Planner[/color][/head]
+                                   [head=2][color=orange]Отдел планирования[/color][/head]
 
         ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
 
-        Coming soon to a botany department near you; [color=green]Aquaponics![/color]
+        Скоро в отделе ботаники появится [color=green]установка для аквапоники[/color]!
 
 
-        Please be patient while we discover the technology needed for the growth and breeding of fish, crustaceans, coral, and other aquatic life native to Earth and Trieste!
+        Мы разрабатываем технологию разведения рыб, ракообразных, кораллов и других обитателей вод Земли и Триеста.
   - uid: 4009
     components:
     - type: Transform
@@ -47675,17 +47675,17 @@ entities:
                                     ║░░░░░░░█░░░█░░░█░░░║
                                     ║░░░░████░░░█████░░░║
                                     ╚═══════════════════╝[/color]
-                                       [head=3]From the office of the[/head]
+                                       [head=3]Служебное сообщение[/head]
 
                                                 [head=1][color=orange]SOLGOV[/color][/head]
-                                   [head=2][color=orange]Department Planner[/color][/head]
+                                   [head=2][color=orange]Отдел планирования[/color][/head]
 
         ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
 
-        Coming soon to a Engineering department near you; [color=yellow]The Storm Array![/color]
+        Скоро в инженерном отделе появится [color=yellow]грозовой генератор[/color]!
 
 
-        Please be patient while we discover the technology needed for the harnessing of Trieste's natural thunderstorm!
+        Мы работаем над тем, чтобы грозы над Триестом снабжали вышку электричеством.
   - uid: 13017
     components:
     - type: Transform

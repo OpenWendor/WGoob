@@ -113,6 +113,8 @@
   molarMass: 18
   gasOverlaySprite: /Textures/_TP/Effects/atmospherics.rsi
   gasOverlayState: water
+  gasMolesVisible: 2
+  gasVisbilityFactor: 150
   color: "#135C4F"
   reagent: SeaWater
   pricePerMole: 0

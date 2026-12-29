@@ -15,7 +15,8 @@ public sealed partial class WaterInteractionSystem
     [Dependency] private AtmosphereSystem _atmos = default!;
     [Dependency] private SharedMapSystem _maps = default!;
 
-    private const float FlowInterval = 1f / 34f;
+    private const float FlowInterval = 0.2f;
+    private readonly Dictionary<Vector2i, float> _flowDeltas = new();
 
     [SubscribeLocalEvent]
     private void OnAirtightChanged(ref AirtightChanged args)
@@ -73,10 +74,9 @@ public sealed partial class WaterInteractionSystem
 
     private void ShareWater(Entity<MapGridComponent> grid, TriesteWaterComponent water)
     {
-        // Snapshot the frontier so new tiles wait until the next cycle
+        _flowDeltas.Clear();
         var tiles = water.FlowTiles;
         var pending = water.NextTiles;
-        Span<Vector2i> open = stackalloc Vector2i[4];
         foreach (var tile in tiles)
         {
             if (!_maps.TryGetTileRef(grid.Owner, grid.Comp, tile, out var floor) || floor.Tile.IsEmpty)
@@ -85,7 +85,8 @@ public sealed partial class WaterInteractionSystem
                 continue;
             }
 
-            var count = 0;
+            var here = water.MolesAt(tile);
+            var fixedTile = water.ImmutableTiles.Contains(tile);
             for (var i = 0; i < Atmospherics.Directions; i++)
             {
                 var direction = (AtmosDirection) (1 << i);
@@ -95,34 +96,29 @@ public sealed partial class WaterInteractionSystem
                     _atmos.IsTileAirBlocked(grid.Owner, next, direction.GetOpposite(), grid.Comp))
                     continue;
 
-                open[count++] = next;
-            }
-
-            var fixedTile = water.ImmutableTiles.Contains(tile);
-            for (var i = 0; i < count; i++)
-            {
-                var next = open[i];
                 if ((next.X < tile.X || next.Y < tile.Y) && tiles.Contains(next))
                     continue;
 
-                var here = water.MolesAt(tile);
-                var there = water.MolesAt(next);
-                var delta = (here - there) / (count + 1);
-                if (MathF.Abs(delta) < Atmospherics.GasMinMoles)
+                var delta = (here - water.MolesAt(next)) / (Atmospherics.Directions + 1);
+                if (MathF.Abs(delta) < 0.0001f)
                     continue;
 
-                if (!fixedTile && here - delta != here)
-                {
-                    water.Tiles[tile] = here - delta;
-                    pending.Add(tile);
-                }
+                if (!fixedTile)
+                    _flowDeltas[tile] = _flowDeltas.GetValueOrDefault(tile) - delta;
 
-                if (!water.ImmutableTiles.Contains(next) && there + delta != there)
-                {
-                    water.Tiles[next] = there + delta;
-                    pending.Add(next);
-                }
+                if (!water.ImmutableTiles.Contains(next))
+                    _flowDeltas[next] = _flowDeltas.GetValueOrDefault(next) + delta;
             }
+        }
+
+        foreach (var (tile, delta) in _flowDeltas)
+        {
+            var old = water.MolesAt(tile);
+            if (old + delta == old)
+                continue;
+
+            water.Tiles[tile] = old + delta;
+            pending.Add(tile);
         }
 
         tiles.Clear();
